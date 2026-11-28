@@ -122,6 +122,11 @@
         "description": {
           "type": "string"
         },
+        "repo": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "The GitHub repository slug (lonniev/<repo>) when it is not simply the lowercased, hyphenated name. The factory graph keys this service's node by the repo name, so a service whose display name slugs to something else (Task Booth -> task-booth, repo taskbooth-mcp) must say so here, or each harvest mints a twin node under the wrong key. Absent: the repo is the slugified name."
+        },
         "transport": {
           "type": "string",
           "enum": [

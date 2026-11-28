@@ -12,6 +12,7 @@ Run: pytest tests/test_intention_harvest.py
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -182,6 +183,64 @@ def test_load_operators_flattens_and_skips_non_operators(tmp_path):
     names = {s.name for s in svcs}
     assert names == {"schwab-mcp", "thebrain-mcp"}
     assert next(s for s in svcs if s.name == "schwab-mcp").npub == "npub1a"
+
+
+def _write_operator(directory, npub, *services):
+    (directory / f"{npub}.json").write_text(json.dumps(
+        {"npub": npub, "role": "operator", "services": list(services)}))
+
+
+def test_a_records_repo_field_names_the_service_when_the_display_name_slugs_wrong(tmp_path):
+    """"Task Booth" slugs to `task-booth`; the repo, and so the graph's Service key, is
+    `taskbooth-mcp`. Slugifying alone minted a twin node on every harvest."""
+    _write_operator(tmp_path, "npub1a",
+                    {"name": "Task Booth", "repo": "taskbooth-mcp", "url": "https://t/mcp"})
+    assert [s.name for s in load_operators(tmp_path)] == ["taskbooth-mcp"]
+
+
+def test_without_a_repo_field_the_slugified_name_is_still_the_repo(tmp_path):
+    _write_operator(tmp_path, "npub1a", {"name": "Excalibur MCP", "url": "https://e/mcp"})
+    assert [s.name for s in load_operators(tmp_path)] == ["excalibur-mcp"]
+
+
+def test_a_repo_field_rescues_a_placeholder_name(tmp_path):
+    """The repo is the identity; a name that is an npub is only a bad label."""
+    _write_operator(tmp_path, "npub1a",
+                    {"name": "npub1qchpfnuw76g", "repo": "some-mcp", "url": "https://s/mcp"})
+    assert [s.name for s in load_operators(tmp_path)] == ["some-mcp"]
+
+
+def test_deploying_a_misnamed_repo_finds_its_service(tmp_path, capsys, monkeypatch):
+    """deploy-verify passes the REPO name as --service. Before the repo field, deploying
+    taskbooth-mcp matched nothing ('no operator service named') and was silently skipped."""
+    _write_operator(tmp_path, "npub1a",
+                    {"name": "Task Booth", "repo": "taskbooth-mcp", "url": "https://t/mcp"},
+                    {"name": "Other MCP", "url": "https://o/mcp"})
+    monkeypatch.setattr(sys, "argv", [
+        "intention_harvest.py", "--mode", "derived", "--dry-run",
+        "--operators-dir", str(tmp_path), "--service", "taskbooth-mcp"])
+    assert ih.main() == 0
+    out = capsys.readouterr().out
+    assert '"repo_name": "taskbooth-mcp"' in out
+    assert "other-mcp" not in out
+
+
+def test_the_committed_registry_names_each_service_by_its_graph_key():
+    """The registry as shipped: the two services whose repo is not their slugified name
+    carry it explicitly, and no two services collide on one graph key."""
+    names = [s.name for s in load_operators(REPO_ROOT / "members" / "operators")]
+    assert "taskbooth-mcp" in names and "tollbooth-purser" in names
+    assert "task-booth" not in names and "purser-mcp" not in names
+    assert len(names) == len(set(names))
+
+
+def test_every_committed_repo_field_satisfies_the_schema_pattern():
+    schema = json.loads((REPO_ROOT / "schemas" / "member.schema.json").read_text())
+    pattern = schema["$defs"]["service"]["properties"]["repo"]["pattern"]
+    repos = [svc["repo"]
+             for path in (REPO_ROOT / "members" / "operators").glob("*.json")
+             for svc in json.loads(path.read_text()).get("services", []) if "repo" in svc]
+    assert repos and all(re.fullmatch(pattern, repo) for repo in repos)
 
 
 # --- keyword extraction ------------------------------------------------------

@@ -8,6 +8,7 @@
     {
       "name": "Task Booth",
       "url": "https://taskbooth-mcp.fastmcp.app/mcp",
+      "repo": "taskbooth-mcp",
       "description": "MCP Operator registered under Authority npub1fuhq0clgzhh..."
     }
   ],

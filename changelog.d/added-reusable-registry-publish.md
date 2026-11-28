@@ -1,0 +1,1 @@
+- A reusable `mcp-registry-publish.yml` replaces the 20 identical per-server copies of the registry publish workflow; it runs the listing check before `mcp-publisher`.

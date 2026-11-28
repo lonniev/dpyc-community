@@ -1,0 +1,53 @@
+# DPYC MCP Registry publish (reusable) — check the listing, then publish server.json.
+#
+# The same publish-mcp-registry.yml had been copied byte-for-byte into 20 servers. Each
+# server now carries only this caller, and a fix made here reaches all of them at once:
+#
+#   name: Publish to MCP Registry
+#   on:
+#     workflow_dispatch:
+#     push:
+#       tags: ["v*"]
+#   jobs:
+#     publish:
+#       permissions:
+#         id-token: write
+#         contents: read
+#       uses: lonniev/dpyc-community/.github/workflows/mcp-registry-publish.yml@main
+#
+# The caller must grant id-token: write; a called workflow cannot raise its own permissions.
+# GitHub OIDC works from here because the registry reads only the token's repository_owner
+# claim, which names the caller's owner (lonniev → io.github.lonniev/*).
+name: DPYC MCP Registry publish (reusable)
+
+on:
+  workflow_call:
+
+jobs:
+  listing:
+    uses: lonniev/dpyc-community/.github/workflows/dpyc-listing.yml@main
+
+  publish:
+    needs: listing
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+
+      - name: Sync server.json version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          jq --arg v "$VERSION" '.version = $v' server.json > server.tmp && mv server.tmp server.json
+
+      - name: Authenticate to MCP Registry (OIDC)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish

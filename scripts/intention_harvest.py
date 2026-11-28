@@ -228,6 +228,10 @@ def canonical_service_name(name: str | None) -> str | None:
     placeholder records carry the npub as the name. Slugifying handles the display names;
     npub-as-name records are malformed and skipped. Canonical names must match the repo
     slugs the graph keys Services by, or the graph fragments.
+
+    Slugifying cannot recover a repo that is not named after its service: "Task Booth" slugs
+    to ``task-booth`` while the repo is ``taskbooth-mcp``. That is the record's to say, in its
+    ``repo`` field (see ``load_operators``); this function only normalises what it is given.
     """
     if not name or name.lower().startswith("npub1"):
         return None
@@ -239,6 +243,12 @@ def load_operators(operators_dir: Path) -> list[Service]:
 
     Service names are normalized to canonical repo slugs; unresolvable (npub-as-name)
     records are skipped with a warning — never silently dropped.
+
+    The graph keys a Service by its repo name, so that is what ``Service.name`` carries. A
+    record whose repo is not its slugified display name states it in the service's ``repo``
+    field; when absent the name is the repo. Without that, the harvest registered
+    ``task-booth`` and ``purser-mcp`` beside the real ``taskbooth-mcp`` and
+    ``tollbooth-purser`` nodes, and a deploy of either repo found no service to harvest.
     """
     services: list[Service] = []
     for path in sorted(Path(operators_dir).glob("*.json")):
@@ -247,7 +257,7 @@ def load_operators(operators_dir: Path) -> list[Service]:
         if rec.get("role") != "operator" or not npub:
             continue
         for svc in rec.get("services", []) or []:
-            name = canonical_service_name(svc.get("name"))
+            name = canonical_service_name(svc.get("repo") or svc.get("name"))
             if not name:
                 print(f"  ! skipping unnamed/placeholder service in {path.name} "
                       f"(name={svc.get('name')!r})", file=sys.stderr)

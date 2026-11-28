@@ -480,20 +480,25 @@ def format_report(repo: str, outcomes: list[Outcome]) -> str:
 # Driver (live)
 # --------------------------------------------------------------------------- #
 
+async def _service_rows(client: Any, tool: str, repo: str, key: RoleKey) -> list[dict[str, Any]]:
+    """Call one of the graph's per-service READ templates and return its rows."""
+    res = await client.call_tool(f"{SLUG}_{tool}", {"repo_name": repo, "npub": key.npub})
+    data = res.data if hasattr(res, "data") else res
+    if not isinstance(data, dict) or not data.get("success", True) or data.get("error"):
+        raise RuntimeError(f"{tool} failed: {data!r}"[:300])
+    if data.get("truncated"):
+        # Benign for correctness. The indexer: a row cut off can only make a public symbol
+        # look new, and index/anchor MERGE, so re-writing it is idempotent; gone is judged on
+        # rows we saw. The audit: a row cut off is simply not judged this sweep.
+        print(f"  ! {tool} truncated for {repo}; some rows were not seen", file=sys.stderr)
+    return list(data.get("rows") or [])
+
+
 async def _graph_rows(url: str, repo: str, key: RoleKey) -> list[dict[str, Any]]:
     from tollbooth.mcp_client import service_client
 
     async with service_client(url, key.nsec) as client:
-        res = await client.call_tool(f"{SLUG}_symbols_in_service",
-                                     {"repo_name": repo, "npub": key.npub})
-    data = res.data if hasattr(res, "data") else res
-    if not isinstance(data, dict) or not data.get("success", True) or data.get("error"):
-        raise RuntimeError(f"symbols_in_service failed: {data!r}"[:300])
-    if data.get("truncated"):
-        # Benign for correctness: a row cut off can only make a public symbol look new, and
-        # index/anchor MERGE, so re-writing it is idempotent. Gone is judged on rows we saw.
-        print("  ! graph listing truncated; some 'new' may already exist", file=sys.stderr)
-    return list(data.get("rows") or [])
+        return await _service_rows(client, "symbols_in_service", repo, key)
 
 
 def head_sha(root: Path) -> str:

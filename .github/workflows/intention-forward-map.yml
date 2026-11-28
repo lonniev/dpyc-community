@@ -59,6 +59,10 @@ on:
 
 permissions:
   contents: read
+  # The symbol audit keeps ONE rolling advisory issue (the report, updated in place). Every
+  # caller must grant this too — deploy-verify already does — or a reusable workflow that asks
+  # for more than its caller gives is rejected at parse time.
+  issues: write
 
 concurrency:
   # Per-service, so two operators deploying at once do not serialize behind each other,
@@ -203,3 +207,58 @@ jobs:
         run: |
           python scripts/symbol_usage.py --lang typescript --repo tollbooth-web \
             --root tollbooth-web --consumers fleet --extra-module holder
+
+      # The graph's anchors against the code they point at (scripts/symbol_audit.py). The
+      # indexer above reports a repo's NEW and GONE symbols, but only for the SDKs it reads;
+      # this reads EVERY Service's symbols back from the graph and looks each one up in the
+      # fleet's checkouts, so an anchor that rotted in any repo is found. A REPORT: it reads
+      # the graph through read-only templates (the Journeyman key only signs the request),
+      # never writes to it or to a repo, skips symbols a human already retired, and never
+      # fails the sweep over what it finds. The SDKs are audited at the release tag the
+      # indexer anchored them at; every other repo at its default branch.
+      - name: Audit the graph's symbol anchors
+        id: audit
+        if: ${{ env.JOURNEYMAN_NSEC != '' && inputs.service == '' && steps.fleet.outcome == 'success' }}
+        continue-on-error: ${{ inputs.advisory || false }}
+        run: |
+          set -euo pipefail
+          mkdir audit-repos
+          for repo in fleet/*/; do
+            ln -sfn "$PWD/${repo%/}" "audit-repos/$(basename "$repo")"
+          done
+          ln -sfn "$PWD" audit-repos/dpyc-community
+          ln -sfn "$PWD/tollbooth-dpyc" audit-repos/tollbooth-dpyc
+          ln -sfn "$PWD/tollbooth-web" audit-repos/tollbooth-web
+          python scripts/symbol_audit.py --graph --repos-root audit-repos \
+            --markdown audit-report.md --stale-output "$GITHUB_OUTPUT"
+          cat audit-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # ONE issue, kept current rather than a new one per sweep: its body is the latest
+      # report, it closes when a sweep finds nothing stale, and it reopens if drift returns.
+      # Advisory by design — nothing waits on it.
+      - name: Keep the rolling drift issue current
+        if: ${{ steps.audit.outcome == 'success' }}
+        continue-on-error: ${{ inputs.advisory || false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STALE: ${{ steps.audit.outputs.stale }}
+        run: |
+          set -euo pipefail
+          title="Symbol anchor drift (rolling report)"
+          found=$(gh issue list --state all --search "\"$title\" in:title" \
+            --json number,state,title \
+            --jq "map(select(.title == \"$title\")) | .[0] // empty | \"\(.number) \(.state)\"")
+          number=${found% *}
+          state=${found#* }
+          if [ "$STALE" -gt 0 ]; then
+            if [ -z "$found" ]; then
+              gh issue create --title "$title" --body-file audit-report.md
+            else
+              if [ "$state" = CLOSED ]; then
+                gh issue reopen "$number" --comment "Drift is back: $STALE stale anchors."
+              fi
+              gh issue edit "$number" --body-file audit-report.md
+            fi
+          elif [ "$state" = OPEN ]; then
+            gh issue close "$number" --comment "Clean sweep: no stale anchors."
+          fi

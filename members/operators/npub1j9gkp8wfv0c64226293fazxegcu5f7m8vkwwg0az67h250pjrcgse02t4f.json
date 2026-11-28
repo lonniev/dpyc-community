@@ -8,6 +8,7 @@
     {
       "name": "Purser MCP",
       "url": "https://purser-mcp.fastmcp.app/mcp",
+      "repo": "tollbooth-purser",
       "description": "MCP Operator registered under Authority npub1fuhq0clgzhh..."
     }
   ],

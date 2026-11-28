@@ -1,0 +1,33 @@
+# DPYC directory listing check (reusable) — run before mcp-publisher.
+#
+# Each server's registry-publish workflow calls this as a job its publish step `needs`, so a
+# release whose listing drifts out of the Tollbooth DPYC family never reaches the registry.
+# The rules live in scripts/check_listing.py; a new server inherits them by copying
+# tollbooth-sample's publish workflow.
+name: DPYC listing check (reusable)
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: lonniev/dpyc-community
+          path: .dpyc-community
+          sparse-checkout: scripts/check_listing.py
+          sparse-checkout-cone-mode: false
+
+      - name: Check the listing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TOPICS=$(gh api "repos/${GITHUB_REPOSITORY}/topics" -q '.names | join(",")')
+          python3 .dpyc-community/scripts/check_listing.py . "$TOPICS"

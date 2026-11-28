@@ -1,0 +1,1 @@
+- A reusable `dpyc-listing.yml` check fails a registry publish whose listing does not name the Tollbooth DPYC™ family: description phrase, websiteUrl, `glama.json` claim, README family section and topics.

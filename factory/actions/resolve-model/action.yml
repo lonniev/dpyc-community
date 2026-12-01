@@ -25,7 +25,7 @@
 #   mechanical — rote agent work that needs no real expertise: Housekeeper's backlog
 #             tidy, and an Engineering fix Porter has marked `agent/mechanical` (a one-line
 #             doc/test/lint/config change). FAST and cheap, unlike budget's 25-min route.
-#             x-ai/grok-build-0.1        $1 / $2   (a coding-oriented Grok; ~3x under writer)
+#             x-ai/grok-4.3              $1.25 / $2.50 (same slug as reader; was x-ai/grok-build-0.1 $1 / $2, which reached end of life on 2026-11-19)
 #
 # The budget route is NOT free, despite the `:free` suffix. Its first real run — a
 # 67-turn fleet sweep — billed $0.1155, against roughly $1 for the same work on the
@@ -68,7 +68,7 @@ runs:
         WRITER_SLUG: x-ai/grok-4.5
         READER_SLUG: x-ai/grok-4.3
         BUDGET_SLUG: nvidia/nemotron-3-ultra-550b-a55b:free
-        MECH_SLUG: x-ai/grok-build-0.1
+        MECH_SLUG: x-ai/grok-4.3
       run: |
         set -euo pipefail
 

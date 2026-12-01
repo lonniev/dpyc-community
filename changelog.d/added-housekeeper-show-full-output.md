@@ -1,0 +1,1 @@
+- Agentic Housekeeper accepts an opt-in `show_full_output` workflow_dispatch input (default false) and passes it through to `claude-code-action`, so a debug run can print the SDK transcript. Scheduled sweeps stay quiet.

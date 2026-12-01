@@ -25,6 +25,10 @@ on:
         description: dpyc-community ref to fetch the Housekeeper prompt from.
         type: string
         default: main
+      show_full_output:
+        description: Print the Claude SDK transcript in the job log (debug). Scheduled callers leave this at the default.
+        type: boolean
+        default: false
     secrets:
       ANTHROPIC_API_KEY:
         required: true
@@ -121,6 +125,7 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ steps.token.outputs.token }}
           prompt: ${{ steps.prompt.outputs.text }}
+          show_full_output: ${{ inputs.show_full_output }}
           claude_args: |
             --model ${{ steps.model.outputs.slug }}
             --max-turns 40

@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 13 * * 1"   # weekly, Mondays ~13:17 UTC; low fleet churn makes daily unnecessary
   workflow_dispatch:
+    inputs:
+      show_full_output:
+        description: Print the Claude SDK transcript in the job log (debug). Off by default; scheduled runs stay quiet.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,3 +24,5 @@ jobs:
     secrets: inherit
     with:
       model: claude-sonnet-5
+      # Schedule events have no inputs; force false so a missing value cannot leak a transcript.
+      show_full_output: ${{ github.event_name == 'workflow_dispatch' && inputs.show_full_output || false }}

@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-02T10:55:15.302888+00:00",
+  "collected_at": "2026-12-03T13:28:25.017398+00:00",
   "summary": {
     "operators": 18,
     "total_notarizations": 93,
     "confirmed": 80,
-    "coverage_percent": 39
+    "coverage_percent": 33
   },
   "operators": [
     {
@@ -136,11 +136,20 @@
       "role": "operator",
       "notarizations": [
         {
+          "notarization_id": "47",
+          "root_hash": "523667fd89d3dc58186f4bd9741e9dd0c1ccf8bfd3b032a06ca7b41227ff3756",
+          "leaf_count": 22,
+          "status": "submitted",
+          "created_at": "2026-12-02 18:56:07.057449+00",
+          "receipt_count": 4
+        },
+        {
           "notarization_id": "46",
           "root_hash": "ee357ee09dfe7db413b4586e501a74ee876292e009d15f7e75325f9a587f51a1",
           "leaf_count": 22,
-          "status": "submitted",
+          "status": "confirmed",
           "created_at": "2026-12-01 11:18:32.587959+00",
+          "confirmed_at": "2026-12-02 18:56:01.550967+00",
           "receipt_count": 4
         },
         {
@@ -214,15 +223,6 @@
           "created_at": "2026-11-26 18:56:34.449132+00",
           "confirmed_at": "2026-11-26 21:54:01.958819+00",
           "receipt_count": 2
-        },
-        {
-          "notarization_id": "36",
-          "root_hash": "dbed029377b50314ae41f0ba57dbabeb8d4f5dbfcf24d6855b00fb144e8fa2ab",
-          "leaf_count": 22,
-          "status": "confirmed",
-          "created_at": "2026-11-26 18:50:25.867806+00",
-          "confirmed_at": "2026-11-26 21:54:02.212256+00",
-          "receipt_count": 1
         }
       ],
       "status": "submitted",
@@ -234,11 +234,29 @@
       "role": "operator",
       "notarizations": [
         {
+          "notarization_id": "22",
+          "root_hash": "69a4e947c9c3865143878aa39ecb6e9c7236ce6ab8a3c9a93315677c02cbd1eb",
+          "leaf_count": 3,
+          "status": "submitted",
+          "created_at": "2026-12-03 11:18:58.446339+00",
+          "receipt_count": 4
+        },
+        {
+          "notarization_id": "21",
+          "root_hash": "6a3ac30e05c898777a2289d12b59a4a69e3255eaeea62891a4a58ce7af34c657",
+          "leaf_count": 3,
+          "status": "confirmed",
+          "created_at": "2026-12-02 11:51:48.48155+00",
+          "confirmed_at": "2026-12-02 15:20:48.2347+00",
+          "receipt_count": 4
+        },
+        {
           "notarization_id": "20",
           "root_hash": "a2e9d20b9d753bd9627b3817bd0b02a8111ae824f5f251f005f7f3707044d2aa",
           "leaf_count": 3,
-          "status": "submitted",
+          "status": "confirmed",
           "created_at": "2026-12-01 15:26:32.815491+00",
+          "confirmed_at": "2026-12-02 11:20:18.880954+00",
           "receipt_count": 4
         },
         {
@@ -303,24 +321,6 @@
           "created_at": "2026-11-23 17:28:01.448394+00",
           "confirmed_at": "2026-11-24 16:55:04.890994+00",
           "receipt_count": 4
-        },
-        {
-          "notarization_id": "12",
-          "root_hash": "901ae070aa17fe69c47c61b90397f73fa29bb18e0888d5c2eb87065adfe43b55",
-          "leaf_count": 3,
-          "status": "confirmed",
-          "created_at": "2026-11-18 15:56:08.454296+00",
-          "confirmed_at": "2026-11-19 15:28:15.544494+00",
-          "receipt_count": 4
-        },
-        {
-          "notarization_id": "11",
-          "root_hash": "0a007bf14b7322bb6b8b7957797c9c0cedb8c8c43d2f15fbbfe83189dd80d0bd",
-          "leaf_count": 3,
-          "status": "confirmed",
-          "created_at": "2026-11-13 15:33:44.441833+00",
-          "confirmed_at": "2026-11-16 22:41:56.940194+00",
-          "receipt_count": 4
         }
       ],
       "status": "submitted",
@@ -332,11 +332,20 @@
       "role": "operator",
       "notarizations": [
         {
+          "notarization_id": "121",
+          "root_hash": "aea696bfa0763419209f15618bf8d5a165394f4c27091bc6f5d1d80b51682eef",
+          "leaf_count": 9,
+          "status": "no_receipts",
+          "created_at": "2026-12-02 23:06:23.871626+00",
+          "receipt_count": 0
+        },
+        {
           "notarization_id": "120",
           "root_hash": "9cbf698f5a32bbf4bcf35b51154d8c22ee4b8fa3ea4fe6393aebc80e5fe43e06",
           "leaf_count": 9,
-          "status": "submitted",
+          "status": "confirmed",
           "created_at": "2026-11-30 22:00:19.108636+00",
+          "confirmed_at": "2026-12-02 14:29:30.630998+00",
           "receipt_count": 1
         },
         {
@@ -410,18 +419,9 @@
           "created_at": "2026-11-29 21:35:16.126783+00",
           "confirmed_at": "2026-11-30 03:01:16.92293+00",
           "receipt_count": 4
-        },
-        {
-          "notarization_id": "111",
-          "root_hash": "2e6915a7555283212ebe29da5bc0c5509c1291be5c758b03936367ff407eda97",
-          "leaf_count": 9,
-          "status": "confirmed",
-          "created_at": "2026-11-29 17:20:16.69242+00",
-          "confirmed_at": "2026-11-29 21:30:58.721699+00",
-          "receipt_count": 3
         }
       ],
-      "status": "submitted",
+      "status": "no_receipts",
       "error": null
     },
     {
@@ -720,19 +720,37 @@
       "role": "operator",
       "notarizations": [
         {
+          "notarization_id": "33",
+          "root_hash": "62298c69f1989428d979325afeb9f3c1c528b7e3458e9e50229e9e70ba664f33",
+          "leaf_count": 3,
+          "status": "submitted",
+          "created_at": "2026-12-03 12:51:30.966474+00",
+          "receipt_count": 4
+        },
+        {
+          "notarization_id": "32",
+          "root_hash": "04d4344d5fa530bbae1c69e054c08e67c64232f0f534eb62235860d4598dd2b6",
+          "leaf_count": 3,
+          "status": "submitted",
+          "created_at": "2026-12-03 11:51:03.551744+00",
+          "receipt_count": 4
+        },
+        {
           "notarization_id": "31",
           "root_hash": "4d45bae448d50cdf78e579a04ddfa0039511d6cd92588ba1ca489793e6a0698f",
           "leaf_count": 3,
-          "status": "submitted",
+          "status": "confirmed",
           "created_at": "2026-12-01 15:12:46.616358+00",
+          "confirmed_at": "2026-12-03 11:50:17.577415+00",
           "receipt_count": 4
         },
         {
           "notarization_id": "30",
           "root_hash": "4d45bae448d50cdf78e579a04ddfa0039511d6cd92588ba1ca489793e6a0698f",
           "leaf_count": 3,
-          "status": "submitted",
+          "status": "confirmed",
           "created_at": "2026-12-01 15:06:25.320097+00",
+          "confirmed_at": "2026-12-03 11:50:17.577415+00",
           "receipt_count": 4
         },
         {
@@ -788,24 +806,6 @@
           "created_at": "2026-11-29 12:22:34.021515+00",
           "confirmed_at": "2026-11-29 17:18:10.377115+00",
           "receipt_count": 3
-        },
-        {
-          "notarization_id": "23",
-          "root_hash": "7105d1f03f39ed77e90ed154c8484bcdfe11818bb7e3156e45a5a5e647869070",
-          "leaf_count": 3,
-          "status": "confirmed",
-          "created_at": "2026-11-21 02:40:33.690177+00",
-          "confirmed_at": "2026-11-22 23:17:27.568393+00",
-          "receipt_count": 4
-        },
-        {
-          "notarization_id": "22",
-          "root_hash": "a698dc06489dd9538e34fba7307153a3d8ad15f90d6910b7e43002253da790d8",
-          "leaf_count": 3,
-          "status": "confirmed",
-          "created_at": "2026-11-18 00:55:20.873622+00",
-          "confirmed_at": "2026-11-21 02:40:27.47366+00",
-          "receipt_count": 4
         }
       ],
       "status": "submitted",
@@ -817,90 +817,90 @@
       "role": "operator",
       "notarizations": [
         {
-          "notarization_id": "1468",
-          "root_hash": "9ef5285c42290a70aa562cc88683033ea629b5369b6a9a15228cc0cda78f9d0a",
-          "leaf_count": 41841,
+          "notarization_id": "1491",
+          "root_hash": "fdb4b3d5b5b1ffb20174f14b95acc61ac1ab5a26546752ae655e3ea02ebaa98a",
+          "leaf_count": 42382,
           "status": "submitted",
-          "created_at": "2026-12-02 10:17:16.460485+00",
+          "created_at": "2026-12-03 13:12:24.103736+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1467",
-          "root_hash": "d583d402273abffc4cccaacd691f517c84fc03ebdebb6d549551c56a29e55116",
-          "leaf_count": 41819,
+          "notarization_id": "1490",
+          "root_hash": "d1638598dc5a5b3b1e6b801cc5a75ca5b5b3cb06931fa155ae5a790128d4cf54",
+          "leaf_count": 42361,
           "status": "submitted",
-          "created_at": "2026-12-02 09:11:00.213041+00",
-          "receipt_count": 3
+          "created_at": "2026-12-03 12:11:48.299493+00",
+          "receipt_count": 4
         },
         {
-          "notarization_id": "1466",
-          "root_hash": "125eb72b76a53c9467eb4296b964aa9d9a2507abe7a2232a893f560f4548cb75",
-          "leaf_count": 41819,
+          "notarization_id": "1489",
+          "root_hash": "3f561ed010707e3bf1db3ab13447fc05e50f8a97e6e00ee0d32ce1aa0cddb6a3",
+          "leaf_count": 42341,
           "status": "submitted",
-          "created_at": "2026-12-02 09:10:13.760533+00",
+          "created_at": "2026-12-03 11:10:45.951118+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1465",
-          "root_hash": "feee452f9eb4c35aca0a759ad4814653d72591b09dc7c2fe1819b937704ccfcc",
-          "leaf_count": 41780,
+          "notarization_id": "1488",
+          "root_hash": "4b3a030b209979928687e7bf18469dced0e630c24e71dd840e12133b8236d0f5",
+          "leaf_count": 42307,
           "status": "confirmed",
-          "created_at": "2026-12-02 07:15:31.667983+00",
-          "confirmed_at": "2026-12-02 10:09:15.257989+00",
+          "created_at": "2026-12-03 09:27:28.169836+00",
+          "confirmed_at": "2026-12-03 12:10:11.667528+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1464",
-          "root_hash": "8866035db6caf7e9432b1c4de31363206afa55f13791fb19a6ebc7fa5767898c",
-          "leaf_count": 41755,
+          "notarization_id": "1487",
+          "root_hash": "898865db4920521fb7e528b805430bca7d0408d92283e143f67f2787b78b96ca",
+          "leaf_count": 42307,
           "status": "confirmed",
-          "created_at": "2026-12-02 06:02:12.230486+00",
-          "confirmed_at": "2026-12-02 08:09:26.544363+00",
+          "created_at": "2026-12-03 09:27:12.627083+00",
+          "confirmed_at": "2026-12-03 12:10:11.667528+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1463",
-          "root_hash": "ab88bd5cd408d838b81549c934698d5f671c59210b76f4f075a4416672cd33de",
-          "leaf_count": 41733,
+          "notarization_id": "1486",
+          "root_hash": "d31357ebe0a9cd2f05bdb1416fe765b511b4cd8035fe31cbbfa933648bc9f9e5",
+          "leaf_count": 42273,
           "status": "confirmed",
-          "created_at": "2026-12-02 04:57:14.298935+00",
-          "confirmed_at": "2026-12-02 07:01:23.458736+00",
+          "created_at": "2026-12-03 07:47:39.117156+00",
+          "confirmed_at": "2026-12-03 10:23:43.618616+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1462",
-          "root_hash": "e67bf1c925d937aad84b7c59c86e1e48cc29ac42f82507e12cb7d663766b9210",
-          "leaf_count": 41694,
+          "notarization_id": "1485",
+          "root_hash": "7aed8a18d1e06036c83306e70eb8cacdf4d6e3dbf91f6238dbe770efad6e96bc",
+          "leaf_count": 42250,
           "status": "confirmed",
-          "created_at": "2026-12-02 02:59:17.95042+00",
-          "confirmed_at": "2026-12-02 05:14:54.857327+00",
-          "receipt_count": 3
-        },
-        {
-          "notarization_id": "1461",
-          "root_hash": "e7142156c4b741dab0594b01d5b9e21dcd6333aae711a7ced6a48f20d1396e11",
-          "leaf_count": 41672,
-          "status": "confirmed",
-          "created_at": "2026-12-02 01:53:51.020806+00",
-          "confirmed_at": "2026-12-02 03:59:03.086478+00",
+          "created_at": "2026-12-03 06:39:12.499251+00",
+          "confirmed_at": "2026-12-03 09:26:36.03962+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1460",
-          "root_hash": "0572ff018efded46ddcfaf35c7737d28202a4183b77f99fb03f64065e04eac9a",
-          "leaf_count": 41648,
+          "notarization_id": "1484",
+          "root_hash": "c6b4f96c37ba57ea272e970369e63b087493c815eaec4177324b078354f2774e",
+          "leaf_count": 42221,
           "status": "confirmed",
-          "created_at": "2026-12-02 00:41:17.059713+00",
-          "confirmed_at": "2026-12-02 02:53:29.241717+00",
+          "created_at": "2026-12-03 05:11:56.555421+00",
+          "confirmed_at": "2026-12-03 07:32:21.52598+00",
           "receipt_count": 4
         },
         {
-          "notarization_id": "1459",
-          "root_hash": "5f55360c82ba8c3130f2e80de91efb8d27fc208d630697cee02db6643ba5d468",
-          "leaf_count": 41627,
+          "notarization_id": "1483",
+          "root_hash": "7368c5d9b38ab9f9135ce1d2bb1ff689d36e4f86efc58e884943395b58146561",
+          "leaf_count": 42195,
           "status": "confirmed",
-          "created_at": "2026-12-01 23:38:57.480514+00",
-          "confirmed_at": "2026-12-02 01:53:17.808636+00",
+          "created_at": "2026-12-03 03:52:26.278416+00",
+          "confirmed_at": "2026-12-03 06:38:16.764007+00",
+          "receipt_count": 4
+        },
+        {
+          "notarization_id": "1482",
+          "root_hash": "ae0128f76f9ee90668c5d05eef3419ea81a2d553ba5c09e29425a572cf8d17f1",
+          "leaf_count": 42174,
+          "status": "confirmed",
+          "created_at": "2026-12-03 02:51:30.490056+00",
+          "confirmed_at": "2026-12-03 04:51:56.503881+00",
           "receipt_count": 4
         }
       ],
@@ -983,7 +983,7 @@
           "receipt_count": 3
         }
       ],
-      "status": "submitted",
+      "status": "stale",
       "error": null
     }
   ]

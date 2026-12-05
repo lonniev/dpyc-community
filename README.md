@@ -185,7 +185,6 @@ See [GOVERNANCE.md](https://github.com/lonniev/dpyc-community/blob/main/GOVERNAN
 | [beesknees-mcp](https://github.com/lonniev/beesknees-mcp) | The Bee's Knees — a monetized multiplayer race to the queen |
 | [roastify-mcp](https://github.com/lonniev/roastify-mcp) | Roastify coffee catalog and packaging-artwork MCP |
 | [ChartRemotely-mcp](https://github.com/lonniev/ChartRemotely-mcp) | Puts a security on a patron's desktop chart via an agent on their own Mac |
-| [tollbooth-fermyon](https://github.com/lonniev/tollbooth-fermyon) | Spin/WASI edge Operator — the tollbooth-sample operator running in WebAssembly |
 | [tollbooth-sample](https://github.com/lonniev/tollbooth-sample) | Reference Operator — the canonical template for new servers |
 
 **Advocates (community utilities)**

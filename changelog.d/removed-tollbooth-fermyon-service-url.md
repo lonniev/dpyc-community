@@ -1,0 +1,1 @@
+- Tollbooth Fermyon is retired from service: the record stays (`status: inactive`, in good standing) but its Tailscale development URL is withdrawn, so listings and `resolve_service` no longer hand that address out.

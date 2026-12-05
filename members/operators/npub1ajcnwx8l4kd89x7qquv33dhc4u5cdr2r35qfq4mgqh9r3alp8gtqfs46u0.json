@@ -4,13 +4,7 @@
   "status": "inactive",
   "member_since": "2026-07-02",
   "display_name": "Tollbooth Fermyon",
-  "services": [
-    {
-      "name": "tollbooth-fermyon",
-      "url": "https://lonnies-mini.tailee8e94.ts.net/mcp",
-      "description": "Weather stats Operator on Spin/WASI — the edge port of tollbooth-sample, hosted by the tollbooth-wasmcp SpinOperatorHost. Full DPYC toolset (proof, Secure Courier, Lightning) running in WebAssembly."
-    }
-  ],
+  "services": [],
   "upstream_authority_npub": "npub157hmysd6sw7m8kkldycnnc74mssxp9nweddk2p5sw9l2nktr950qyxrenn",
-  "notes": "Registered via Authority-mediated operator registration protocol. Spin/WASI implementation (tollbooth-wasmcp host); same operator source as tollbooth-sample. URL is the Tailscale funnel during development; intended production endpoint is https://fermyon.tollbooth-dpyc.com/mcp once the Akamai deploy is live."
+  "notes": "Retired from service listings. The record is kept (status inactive, in good standing) but this Operator is not serving: the Tailscale development endpoint (lonnies-mini.tailee8e94.ts.net) has been withdrawn, and the intended production endpoint (https://fermyon.tollbooth-dpyc.com/mcp) was never brought live. Spin/WASI implementation (tollbooth-wasmcp host); same operator source as tollbooth-sample. Originally registered 2026-07-02 via the Authority-mediated operator registration protocol."
 }

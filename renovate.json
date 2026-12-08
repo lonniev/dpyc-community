@@ -1,4 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>lonniev/dpyc-community:renovate-config"]
+  "extends": [
+    "local>lonniev/dpyc-community:renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "docs/model/build_page.py writes the lockfile's mermaid version into docs/model/factory-model.html, so a Renovate bump of docs/model's mermaid (frontend-dependencies or lock-file maintenance) leaves the committed page stale and CI `model` fails (see #305, #310). Regenerate the page in the same Renovate commit. Only runs where the Mend-hosted app allowlists the command (allowedCommands).",
+      "matchFileNames": [
+        "docs/model/package.json",
+        "docs/model/package-lock.json"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "python3 docs/model/build_page.py"
+        ],
+        "fileFilters": [
+          "docs/model/factory-model.html"
+        ],
+        "executionMode": "branch"
+      }
+    }
+  ]
 }

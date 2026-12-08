@@ -1,0 +1,1 @@
+- `relay.snort.social` moves to the bottom of `relays.json` (v1.3.1). Its NIP-11 document now reports software "memlay", an in-memory relay: it acknowledged a courier reply and then did not serve it. `RELAYS.md` gains the criterion that a listed relay must keep what it accepts. It stays a member; only its rank changes.

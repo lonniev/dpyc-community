@@ -1,16 +1,12 @@
 {
   "$schema": "./schemas/relays.schema.json",
-  "version": "1.3.0",
-  "updated_at": "2026-09-02T23:45:00Z",
+  "version": "1.3.1",
+  "updated_at": "2026-12-08T22:39:00Z",
   "relays": [
     {
       "url": "wss://relay.primal.net",
       "notes": "PRIMARY on the strongest evidence available: the only relay that answered goodearth-mcp from Horizon on 2026-09-02 while four others returned 403, 502, 503 and a timeout. Accepts kind-30078 and serves it back. An operator runs in a datacenter, so datacenter reachability is the measurement that counts.",
       "primary": true
-    },
-    {
-      "url": "wss://relay.snort.social",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
     },
     {
       "url": "wss://nostr-pub.wellorder.net",
@@ -47,6 +43,10 @@
     {
       "url": "wss://relay.nostr.band",
       "notes": "RANKED LOW on operator-side evidence: connection timed out to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Still a member: rank is a measurement, membership is a commitment."
+    },
+    {
+      "url": "wss://relay.snort.social",
+      "notes": "RANKED LAST: NIP-11 on 2026-12-08 reports software \"memlay\" v0.2.0, \"High-performance in-memory Nostr relay\" (NIPs 1, 9 and 11; idle_timeout 10). It acknowledges writes and answers reads, but keeps events only in memory, so a courier DM or reply, a bootstrap config or an audit event can vanish before anyone fetches it. Measured 2026-12-08 from a cloud VM with throwaway keys: kept wraps for 30 minutes, but acknowledged and never served a wrap backdated 46 hours or more. tollbooth-dpyc refuses it as a courier rendezvous by its NIP-11 document. Still a member: rank is a measurement, membership is a commitment."
     }
   ],
   "caveat": "Relays must both accept writes and serve reads, and reachability is measured FROM SOMEWHERE. Cloudflare-fronted relays serve residential IPs and refuse datacenter ones: on 2026-09-02, relay.0xchat.com returned 403 and relay.damus.io 503 to an operator on Horizon while both answered a laptop normally. Rank on what operators actually observe, not on what a workstation can reach.",

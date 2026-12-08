@@ -14,11 +14,15 @@ https://raw.githubusercontent.com/lonniev/dpyc-community/main/relays.json
 
 ## Curation criteria
 
-A relay belongs on this list only if it is **both**:
+A relay belongs on this list only if it meets **all** of these:
 
 1. **Reliable** — high, proven uptime.
 2. **Open for writes** — accepts events from arbitrary npubs with no payment or
    allow-list gate.
+3. **Keeps what it accepts** — holds an event until its reader fetches it. A relay
+   whose NIP-11 document says it stores events only in memory (e.g. `memlay`)
+   acknowledges writes and answers reads, then loses the event; it is ranked last,
+   and `tollbooth-dpyc` never pins it as a Secure Courier rendezvous.
 
 The open-write requirement is not optional: the Secure Courier delivers
 credential DMs from *arbitrary patron npubs* to operators. A paywalled or
@@ -47,7 +51,7 @@ differently:
 
 | Subsystem | Strategy |
 |---|---|
-| **Secure Courier DMs** (credentials) | Try relays in order; **pin the first relay that accepts the publish** as the per-conversation rendezvous (the chosen relay is embedded in the DM so the responder replies there). |
+| **Secure Courier DMs** (credentials) | Try relays in order; **pin the first relay that serves DM reads, is not in-memory (NIP-11) and accepts the publish** as the per-conversation rendezvous (the chosen relay is embedded in the DM so the responder replies there). |
 | **Identity proof** (`request/receive_npub_proof`) | Drain **only** the pinned rendezvous relay from the courier exchange. |
 | **Audit trail** (ledger events) | **Broadcast to all** relays, fire-and-forget. |
 | **Bootstrap config** (kind-30078, NIP-33) | Publish/poll across the whole set. |

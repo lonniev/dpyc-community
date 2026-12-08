@@ -1,0 +1,1 @@
+- The Agentic Housekeeper now accepts the Factory App (`dpyc-agentic-desk[bot]`) as the actor that started the run. GitHub attributes a scheduled run to whoever last committed the workflow's cron, and in fielddata-mcp that was the App, so every weekly Housekeeper sweep there was refused with "Workflow initiated by non-human actor" (fielddata-mcp run 47975254843 on 2026-12-08).

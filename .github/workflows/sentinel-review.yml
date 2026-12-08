@@ -153,6 +153,6 @@ jobs:
           prompt: ${{ steps.prompt.outputs.text }}
           claude_args: |
             --model ${{ steps.model.outputs.slug }}
-            --max-turns 60
+            --max-turns 120
             --mcp-config '{"mcpServers":{"graph":{"type":"stdio","command":"python","args":["-m","tollbooth.agent_keyring"],"env":{"DPYC_KEYRING_UPSTREAM":"https://cypher-mcp.fastmcp.app/mcp","DPYC_KEYRING_NPUB":"npub1ymgfh46ace33zgld5zdc7gyhc5keyu42v36td0q7c44ks45d79eslwe2q2","DPYC_KEYRING_NSEC":"${{ secrets.PORTER_NSEC }}"}}}}'
             --allowedTools "Read,Grep,Glob,Bash(git clone:*),Bash(gh issue list:*),Bash(gh issue create:*),Bash(gh label create:*),mcp__graph__cypher_list_capabilities,mcp__graph__cypher_which_service_handles,mcp__graph__cypher_explain_capability"

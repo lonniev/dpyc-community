@@ -124,6 +124,12 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ steps.token.outputs.token }}
+          # GitHub attributes a scheduled run to whoever last committed the workflow's
+          # cron. In fielddata-mcp the Factory App committed the Housekeeper caller, so
+          # every weekly sweep there was refused before the LLM started: "Workflow
+          # initiated by non-human actor: dpyc-agentic-desk (actor not found on GitHub)".
+          # Service Desk, QA, Engineering and PR Revision already list this bot.
+          allowed_bots: "dpyc-agentic-desk[bot]"
           prompt: ${{ steps.prompt.outputs.text }}
           show_full_output: ${{ inputs.show_full_output }}
           claude_args: |

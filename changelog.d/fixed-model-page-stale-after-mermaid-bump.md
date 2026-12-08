@@ -1,0 +1,1 @@
+- Renovate is asked to regenerate `docs/model/factory-model.html` after it bumps `docs/model`'s mermaid, so the CI `model` job no longer fails with "factory-model.html is stale" (as on #305 and #310). This only takes effect where the Mend-hosted Renovate app allowlists the command.

@@ -1,0 +1,1 @@
+- Three weekly agentic roles get more turns before they are cut off: Sentinel Review 60 → 120, Surveyor 60 → 100, and the Agentic Desk Digest 20 → 60. All three had failed with "Reached maximum number of turns" on every weekly run for weeks (Sentinel Review since 2026-09-28, Surveyor since 2026-10-26, the Digest since at least 2026-09-21).

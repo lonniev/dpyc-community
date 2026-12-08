@@ -95,5 +95,5 @@ jobs:
             Keep it skimmable — Lonnie reads this to decide where to intervene.
           claude_args: |
             --model ${{ steps.model.outputs.slug }}
-            --max-turns 20
+            --max-turns 60
             --allowedTools "Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue edit:*),Bash(gh issue create:*),Bash(gh issue comment:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh search:*),Read,Write"

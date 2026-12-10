@@ -1,0 +1,1 @@
+- The OpenTimestamps status page is a short retirement notice. The hourly collector, `docs/ots-status.json`, and the collect-ots-status workflow are removed.

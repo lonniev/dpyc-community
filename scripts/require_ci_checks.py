@@ -93,9 +93,9 @@ def gh_json(path: str) -> tuple[int, dict | list | None]:
         return 0, None
 
 
-# How far back to look for evidence that a check exists. The tip of main is usually the
-# hourly `[skip ci] Update OTS status` commit, which runs no CI at all, so a one-commit
-# window sees an empty board and concludes the repo has no checks.
+# How far back to look for evidence that a check exists. A `[skip ci]` commit — a
+# generated-file refresh, for example — can sit at the tip of main and run no CI at
+# all, so a one-commit window sees an empty board and concludes the repo has no checks.
 _HISTORY = 10
 
 

@@ -7,7 +7,7 @@ name: Agentic Sentinel
 
 on:
   schedule:
-    - cron: "11 9 * * 1"   # weekly, Mondays ~09:11 UTC (clear of the canary :00/:30, ots :17, conflict-watch :37)
+    - cron: "11 9 * * 1"   # weekly, Mondays ~09:11 UTC (clear of the canary :00/:30, conflict-watch :37)
   workflow_dispatch:
     inputs:
       repos:

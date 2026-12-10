@@ -223,7 +223,7 @@ The [tollbooth-dpyc](https://github.com/lonniev/tollbooth-dpyc) SDK owns every s
 - **Cascading ad valorem certification** — Schnorr-signed certificates up a multi-tier Authority chain.
 - **Per-Operator schema isolation** — each Operator gets its own encrypted Neon tenant and database role.
 - **Transparent x402 upstream encapsulation** — Operators consume x402-gated APIs without exposing the 402 ceremony to patrons.
-- **Nostr audit trail & OpenTimestamps** — encrypted, notarized records of ledger activity.
+- **Nostr audit trail** — encrypted records of ledger activity.
 
 > **Versions live in one place** — [`network-status.json`](https://github.com/lonniev/dpyc-community/blob/main/network-status.json) tracks the live component versions and the current security floor, refreshed as the fleet advances.
 
@@ -259,7 +259,6 @@ The network uses a cascading certification fee model. Each Authority collects an
 - [Threat Model](docs/THREAT-MODEL.md) — security posture, trust boundaries, and mitigations
 - [Competitive Landscape](docs/COMPETITIVE-LANDSCAPE.md) — how Tollbooth compares to L402, x402, MCPize, and other approaches
 - [How to Add an Authority](docs/how-to-add-authority.md) — onboarding a new certifying Authority to the chain
-- [OpenTimestamps Dashboard](docs/ots-dashboard.html) — notarization status for registry audit events
 - [The Phantom Tollbooth on the Lightning Turnpike](https://stablecoin.myshopify.com/blogs/our-value/the-phantom-tollbooth-on-the-lightning-turnpike) — the full story of how we're monetizing the monetization of AI APIs
 
 ## Patent & Trademarks

@@ -1,0 +1,1 @@
+- Three historical lines in ADVISORY.md now use the name Horizon for the managed platform, so the file passes doctrine lint.

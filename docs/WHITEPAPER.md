@@ -138,8 +138,6 @@ Every credit settlement is published as a NIP-78 Nostr event (kind 30078), encry
 - Provides operators with a compliance paper trail
 - Enables third-party auditors to verify settlement accuracy (with patron consent)
 
-For long-term anchoring, the [OpenTimestamps](https://opentimestamps.org/) integration computes Merkle roots over batches of settlements and anchors them to the Bitcoin blockchain, providing calendar-independent proof of existence.
-
 ## 4. The Network State
 
 The DPYC Social Contract is organized as a **Network Society** — a voluntary community united by shared economic principles and cryptographic identity.
@@ -205,7 +203,7 @@ The Tollbooth architecture includes several elements that may constitute patenta
 - Composable constraint engine for declarative pricing policy
 - Self-similar Authority trust chain with cascading certification fees
 - Nostr-native identity and credential exchange for MCP tool economies
-- Encrypted audit event publishing with OpenTimestamps Bitcoin anchoring
+- Encrypted audit event publishing
 
 A prior art disclosure tag (`v1.0.0-prior-art`) was created on the [thebrain-mcp](https://github.com/lonniev/thebrain-mcp) repository, GPG-signed, establishing a public timestamp for the architectural disclosure. The filing grace period extends approximately 12 months from that date.
 
@@ -230,7 +228,6 @@ This whitepaper constitutes a detailed public disclosure of the architecture und
 - [Nostr Protocol](https://nostr.com/) — decentralized identity
 - [BTCPay Server](https://btcpayserver.org/) — self-hosted payment processing
 - [Model Context Protocol](https://modelcontextprotocol.io/) — AI tool interoperability
-- [OpenTimestamps](https://opentimestamps.org/) — Bitcoin timestamping
 
 ---
 

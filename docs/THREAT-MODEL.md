@@ -2,7 +2,7 @@
 
 **Framework:** STRIDE + Data Flow Diagrams  
 **Version:** 1.1  
-**Date:** 2026-04-20 (identity rows revised 2026-10-18 for tollbooth-dpyc 0.103: identity on the connection; S-9 added 2026-10-19 for 0.104.1)  
+**Date:** 2026-04-20 (identity rows revised 2026-10-18 for tollbooth-dpyc 0.103: identity on the connection; S-9 added 2026-10-19 for 0.104.1; OpenTimestamps dependency row removed and R-5 marked an open residual risk on 2026-12-10 for the 0.139.0 withdrawal)  
 **Scope:** All DPYC Social Contract components — SDK, Operators, Authority, Oracle, external dependencies  
 **Classification:** Public (no secrets — this document references architecture, not credentials)
 
@@ -32,7 +32,6 @@ DPYC is a federated micropayment network for MCP tool monetization. Identity is 
 | Neon Postgres | Persistent vault storage | Untrusted for plaintext — field-level AES-256-GCM encryption; Neon sees ciphertext only |
 | Horizon | SSE transport, OAuth tenant | Partially trusted — TLS + OAuth; operator identity tokens held by platform |
 | PyPI | SDK distribution | Untrusted — supply chain risk mitigated by pinned versions + Renovate |
-| OpenTimestamps | Bitcoin-anchored audit proofs | Untrusted — append-only Merkle inclusion; verifiable independently |
 
 ---
 
@@ -202,7 +201,7 @@ Operator ──[signed request: certify_credits(amount)]──▶ Authority MCP
 | R-2 | Operator denies receiving payment | Authority ledger | Authority's Neon ledger records all `certify_credits` calls with JTI + Schnorr certificate | Certificate is cryptographic proof of certification — non-repudiable |
 | R-3 | Authority denies certifying credits | Operator | Certificate (kind 30079) is Schnorr-signed by Authority nsec — publicly verifiable | None — signature is non-repudiable |
 | R-4 | Patron denies sending credentials via Courier | Operator | DM is signed by patron's nsec (Nostr event signature) | DM is deleted after receipt (NIP-09) — **original signed event is gone from relay; only vault ciphertext remains** |
-| R-5 | Ledger history disputed | All | OpenTimestamps notarization anchors ledger snapshots to Bitcoin blockchain | OTS proves *existence at time* but not *completeness* — operator could omit entries before notarizing |
+| R-5 | Ledger history disputed | All | **None.** OpenTimestamps ledger notarization was removed in tollbooth-dpyc 0.139.0. | **Open residual risk.** Nothing in this model proves a past ledger state to anyone but the operator. A receipt proved only that a hash existed; the operator held the evidence; the ledger contents were not stored with the anchor; the anchor table grew without bound. Kind 30078 events are replaceable and are not a substitute for that proof. |
 
 ### 3.4 Information Disclosure
 
@@ -388,7 +387,7 @@ These security invariants should be verified continuously (CI, runtime assertion
 |----------|---------------|---------------------|
 | **S**poofing | Can an attacker pretend to be someone else? | Signed requests (NIP-98) + holder grants proven by the patron's signed DM reply |
 | **T**ampering | Can an attacker modify data in transit or at rest? | AES-256-GCM field encryption + NIP-44 DM encryption |
-| **R**epudiation | Can an actor deny performing an action? | Nostr audit trail + OpenTimestamps + Authority certificates |
+| **R**epudiation | Can an actor deny performing an action? | Nostr audit trail + Authority certificates |
 | **I**nformation Disclosure | Can secrets or PII leak? | Vault encryption + credential stripping + env-only secrets |
 | **D**enial of Service | Can an attacker degrade or block service? | Constraint gates + vault-first fallback + serverless retry |
 | **E**levation of Privilege | Can an attacker gain unauthorized access? | Proof-gated ACL + one npub per request + per-operator schemas |

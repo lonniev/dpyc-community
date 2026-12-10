@@ -1,8 +1,39 @@
 # DPYC™ Network Advisory
 
-> Last updated: 2026-10-19
+> Last updated: 2026-12-10
 
 ## Current Advisories
+
+### December 2026: tollbooth-dpyc 0.139.0 — ledger notarization withdrawn (2026-12-10)
+
+**Affects:** every operator and Authority, and any agent whose tool list still names `notarize_ledger`, `get_notarization_proof`, or `list_notarizations`.
+
+**Withdrawn.** OpenTimestamps ledger notarization is removed in tollbooth-dpyc 0.139.0. The three tools are gone.
+
+Stop calling:
+
+- `notarize_ledger`
+- `get_notarization_proof`
+- `list_notarizations`
+
+Why this capability is withdrawn:
+
+- There is no independent verification. A patron cannot check a balance from the receipt.
+- The operator holds the evidence.
+- The ledger contents are not stored with the anchor. The receipt covers a hash, and the balance snapshot is not in it.
+- The anchor table grows without a bound.
+
+`TOLLBOOTH_OTS_ENABLED` and `TOLLBOOTH_OTS_CALENDARS` were never read by the SDK. Leave them unset.
+
+The page at `docs/ots-dashboard.html` now says only that the capability is retired. The hourly collector and `docs/ots-status.json` are removed with it.
+
+The 0.1.23 and 0.1.100 entries later in this file are the original announcements. Each carries a Withdrawn banner. Their notarization steps are history, not instructions.
+
+The Oracle's `network_advisory` tool serves this file to agents. This entry is the current instruction.
+
+**Action:** stop calling the three tools. Drop them from any cached tool list. Leave the `TOLLBOOTH_OTS_*` variables unset.
+
+---
 
 ### October 2026: tollbooth-dpyc 0.104.0–0.104.1 — sign-in by fetch; the nonce ends at the reply (2026-10-19)
 
@@ -251,6 +282,8 @@ This release introduces full operator lifecycle management (register, update, de
 
 ### tollbooth-dpyc 0.1.100: Bitcoin Notarization in Operator Catalog (2026-03-22)
 
+> **Withdrawn in tollbooth-dpyc 0.139.0.** The notarization tools, the Pricing Studio seal, and steps 3 and 4 below are withdrawn. `get_notarization_proof` was described here as costing 1 sat; the tool was free. Stop calling `notarize_ledger`, `get_notarization_proof`, and `list_notarizations`. The `get_tax_rate` removal and the "Default Pricing" rename in this same release stand as history.
+
 **Affects:** All operators in the DPYC ecosystem
 
 Three new tools are now part of `OPERATOR_BASE_CATALOG` — every operator MCP gets Bitcoin Notarization automatically without any code changes:
@@ -280,8 +313,8 @@ Three new tools are now part of `OPERATOR_BASE_CATALOG` — every operator MCP g
 **Action required:**
 1. Update `tollbooth-dpyc` to >= 0.1.100
 2. Update all downstream MCPs to latest versions
-3. Redeploy services — notarization tools appear automatically
-4. Set `TOLLBOOTH_OTS_ENABLED=true` to activate notarization scheduling
+3. ~~Redeploy services — notarization tools appear automatically~~ **Withdrawn in 0.139.0.** The tools do not appear.
+4. ~~Set `TOLLBOOTH_OTS_ENABLED=true` to activate notarization scheduling~~ **Withdrawn in 0.139.0.** Leave it unset.
 
 ### tollbooth-dpyc 0.1.98: Perpetual Tranche Cache Migration (2026-03-22)
 
@@ -435,7 +468,7 @@ Operators can now delegate community queries to the DPYC Oracle via direct MCP-t
 |-----------|---------|-------------|
 | tollbooth-dpyc | **0.1.68** | New `OracleClient` class — generic MCP-to-MCP delegate for Oracle calls. New `resolve_oracle_service()` — walks authority chain to Prime Authority to find the `dpyc-oracle` service. |
 | thebrain-mcp | **1.9.5** | 5 new `@tool` functions delegating to Oracle. Cached `_resolve_oracle_service_url()` for process-lifetime resolution. Actor stubs replaced with real delegation. |
-| dpyc-community | — | Prime Authority's `services[]` now includes `dpyc-oracle` FastMCP Cloud URL for endpoint discovery. |
+| dpyc-community | — | Prime Authority's `services[]` now includes `dpyc-oracle` Horizon URL for endpoint discovery. |
 
 **Architecture:** Operator→Oracle (2-hop direct routing). Oracle tools are free and unauthenticated — no Authority intermediation, no credits required.
 
@@ -458,7 +491,7 @@ The `purchase_credits` tool on operator servers (thebrain-mcp, excalibur-mcp) no
 | tollbooth-dpyc | **0.1.66** | New `AuthorityCertifier` class — `fastmcp.Client` with `auth="oauth"` for server-to-server certificate acquisition. New `resolve_authority_service()` — resolves operator npub to Authority MCP endpoint URL via community registry. |
 | thebrain-mcp | **1.9.4** | `purchase_credits` drops `certificate` parameter — auto-certifies internally. `purchase_credits` and `check_payment` actor stubs wired to server.py. |
 | excalibur-mcp | **0.6.8** | Same auto-certify pattern as thebrain-mcp. |
-| dpyc-community | — | Authority member's `services[]` now includes `tollbooth-authority` FastMCP Cloud URL for endpoint discovery. |
+| dpyc-community | — | Authority member's `services[]` now includes `tollbooth-authority` Horizon URL for endpoint discovery. |
 
 **New call flow (simplified):**
 1. `purchase_credits(amount_sats=100)` — one call, no pre-setup
@@ -770,6 +803,8 @@ Used by tollbooth-authority 0.2.0 for certification fee computation. Available t
 
 ### tollbooth-dpyc 0.1.23: OpenTimestamps Bitcoin Anchoring (2026-02-23)
 
+> **Withdrawn in tollbooth-dpyc 0.139.0.** The description below is the 2026-02-23 announcement. It is not current behavior. A receipt did not let a patron verify a balance: the operator held the evidence, the ledger contents were not stored with the anchor, and the anchor table grew without bound. Stop calling `notarize_ledger`, `get_notarization_proof`, and `list_notarizations` (the earlier names were `anchor_ledger`, `get_anchor_proof`, and `list_anchors`). Leave `TOLLBOOTH_OTS_ENABLED` and `TOLLBOOTH_OTS_CALENDARS` unset; the SDK never read them.
+
 **Affects:** All operators seeking Bitcoin-grade ledger immutability
 
 **Fourth trust layer**: periodically anchor a Merkle root of all ledger balances to Bitcoin via OpenTimestamps. Patrons can independently verify their balance was included in a Bitcoin-committed hash.
@@ -803,14 +838,17 @@ New MCP tools in thebrain-mcp:
 - tollbooth-authority PR #31 (merged)
 
 **Action required:**
-1. Update `tollbooth-dpyc` to >= 0.1.23
-2. Set `TOLLBOOTH_OTS_ENABLED=true` and optionally `TOLLBOOTH_OTS_CALENDARS` in your environment
-3. Redeploy your service
-4. Start a new MCP session to pick up the new tools
+
+1. ~~Update `tollbooth-dpyc` to >= 0.1.23~~
+2. ~~Set `TOLLBOOTH_OTS_ENABLED=true` and optionally `TOLLBOOTH_OTS_CALENDARS` in your environment~~
+3. ~~Redeploy your service~~
+4. ~~Start a new MCP session to pick up the new tools~~
+
+**Withdrawn in 0.139.0.** These steps turn the capability on. Leave it off.
 
 ### tollbooth-dpyc 0.1.22: Serverless-Aware Per-Entry Flush Strategy (2026-02-23)
 
-**Affects:** All operators running on serverless platforms (FastMCP Cloud)
+**Affects:** All operators running on serverless platforms (Horizon)
 
 The `LedgerCache` flush strategy has been upgraded from a global monotonic-clock timer to **per-entry flush triggers**. In serverless environments where there is no background process between requests, the old global `_maybe_flush()` timer could not advance, risking dirty entries being lost on process eviction.
 

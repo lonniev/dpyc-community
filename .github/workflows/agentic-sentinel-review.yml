@@ -6,7 +6,7 @@ name: Agentic Sentinel Review
 
 on:
   schedule:
-    - cron: "29 8 * * 1"   # weekly, Mondays ~08:29 UTC (clear of Surveyor 07:43, Sentinel 09:11, canary :00/:30, ots :17, conflict-watch :37)
+    - cron: "29 8 * * 1"   # weekly, Mondays ~08:29 UTC (clear of Surveyor 07:43, Sentinel 09:11, canary :00/:30, conflict-watch :37)
   workflow_dispatch:
     inputs:
       repos:

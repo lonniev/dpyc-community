@@ -6,7 +6,7 @@ name: Agentic Surveyor
 
 on:
   schedule:
-    - cron: "43 7 * * 1"   # weekly, Mondays ~07:43 UTC (clear of the canary :00/:30, ots :17, conflict-watch :37)
+    - cron: "43 7 * * 1"   # weekly, Mondays ~07:43 UTC (clear of the canary :00/:30, conflict-watch :37)
   workflow_dispatch:
     inputs:
       repos:

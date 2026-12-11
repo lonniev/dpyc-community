@@ -1,0 +1,1 @@
+- The provisional specification no longer describes an anchors table or OpenTimestamps ledger notarization, and reference numerals 926, 928, and 930 are dropped without renumbering the rest. The founder résumé no longer lists OpenTimestamps under Blockchain and Identity.

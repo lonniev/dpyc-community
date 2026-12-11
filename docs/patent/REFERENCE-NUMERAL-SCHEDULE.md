@@ -173,6 +173,3 @@ The same element carries the same numeral in every figure where it appears.
 | 920 | Operator deregistration (schema lifecycle) | 4 |
 | 922 | Patron credential partition (service, npub) key | 4, 5 |
 | 924 | Cross-restart patron session restoration | 4 |
-| 926 | Bitcoin notarization (OpenTimestamps, default enabled) | 4 |
-| 928 | Merkle tree over patron ledger balances | 4 |
-| 930 | OTS calendar submission and receipt storage | 4 |

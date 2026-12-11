@@ -1020,16 +1020,8 @@ The schema name is derived deterministically from the Operator's npub:
 This produces a collision-resistant, PostgreSQL-safe identifier. The Authority
 creates the schema and provisions standard tables within it: a ledger table
 (consumer credit balances with optimistic concurrency via a version column),
-a ledger journal (append-only transaction log), a credentials table (encrypted
-credential blobs keyed by service and npub), and an anchors table (Bitcoin
-notarization records). Bitcoin notarization via OpenTimestamps is enabled by
-default for all Operators; notarization tools (notarize_ledger,
-get_notarization_proof, list_notarizations) are registered automatically in the
-standard tool set. The notarization subsystem builds a Merkle tree over all
-patron ledger balances, submits the root hash to multiple OpenTimestamps
-calendar servers, and stores the resulting receipts alongside the tree's leaf
-hashes for independent patron verification. Operators may disable notarization
-if the operational overhead is undesirable.
+a ledger journal (append-only transaction log), and a credentials table
+(encrypted credential blobs keyed by service and npub).
 
 The Operator's database connection URL includes a `search_path` parameter
 set to its schema name, restricting all queries to the Operator's own tables.

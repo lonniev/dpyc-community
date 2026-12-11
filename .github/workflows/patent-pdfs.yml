@@ -1,6 +1,7 @@
 name: Generate Patent PDFs
 
 on:
+  workflow_dispatch:        # manual re-render, e.g. after this workflow's pandoc flags change
   push:
     branches: [main]
     paths:
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write      # the last step opens a PR with `gh pr create`
 
 jobs:
   build-pdfs:
@@ -37,30 +39,65 @@ jobs:
           for svg in FIG-1-*.svg FIG-2-*.svg FIG-3-*.svg FIG-4-*.svg FIG-5-*.svg FIG-6-*.svg; do
             rsvg-convert -f pdf "$svg" -o "${svg%.svg}.pdf"
           done
-          python3 -c "
-          from pypdf import PdfWriter
+          python3 << 'PY'
           import glob
+          from pypdf import PageObject, PdfReader, PdfWriter, Transformation
+
+          # rsvg-convert's default 96 dpi turns an 850px sheet into 637.5pt
+          # (8.85in), taller than Letter. Fit the width to 7.5in — Letter minus
+          # half-inch side margins — and keep the translation already measured
+          # from PATENT-FIGURES-ALL.pdf (content matrix
+          # 0.84705882 0 0 0.84705882 42.5 55). Centering instead would be
+          # (36, 46.6) and would slide every sheet. A shorter sheet (FIG. 6,
+          # 750pt) stays centered in the 825pt slot, which is ty 92.5.
+          LETTER_W, LETTER_H = 612.0, 792.0
+          CONTENT_W = 7.5 * 72
+          TALL_H = 825.0
+          TX, TY_TALL = 42.5, 55.0
+
           writer = PdfWriter()
           for i in range(1, 7):
-              matches = sorted(glob.glob(f'FIG-{i}-*.pdf'))
-              if matches:
-                  writer.append(matches[0])
-          writer.write('PATENT-FIGURES-ALL.pdf')
-          "
+              matches = sorted(glob.glob(f"FIG-{i}-*.pdf"))
+              if not matches:
+                  continue
+              src = PdfReader(matches[0]).pages[0]
+              src_w = float(src.mediabox.width)
+              src_h = float(src.mediabox.height)
+              scale = CONTENT_W / src_w
+              ty = TY_TALL + (TALL_H - src_h) / 2.0
+              dest = PageObject.create_blank_page(width=LETTER_W, height=LETTER_H)
+              dest.merge_transformed_page(
+                  src, Transformation().scale(scale, scale).translate(TX, ty)
+              )
+              writer.add_page(dest)
+          writer.write("PATENT-FIGURES-ALL.pdf")
+          PY
           rm -f FIG-*-*.pdf
           echo "Regenerated PATENT-FIGURES-ALL.pdf"
 
       # Step 2: MDs → individual PDFs
+      # Ubuntu's apt pandoc (through 3.7) turns highlighting off with --no-highlight.
+      # Pandoc 3.8 deprecates that option and adds --syntax-highlighting=none.
+      # Hardcoding the new flag fails the job on ubuntu-latest:
+      # "Unknown option --syntax-highlighting" (exit 6). Ask this pandoc which it has.
+      # Capture --help first: under `bash -o pipefail` (the Actions default),
+      # `pandoc --help | grep -q` can die with SIGPIPE and pick the wrong flag.
       - name: Generate PDFs from patent markdown
         run: |
           cd docs/patent
+          help=$(pandoc --help 2>&1 || true)
+          case "$help" in
+            *--syntax-highlighting*) highlight_flag=(--syntax-highlighting=none) ;;
+            *) highlight_flag=(--no-highlight) ;;
+          esac
+          echo "Using highlight flag: ${highlight_flag[*]}"
           for md in PROVISIONAL-SPEC-DRAFT.md COVER-MEMO.md REFERENCE-NUMERAL-SCHEDULE.md; do
             pdf="${md%.md}.pdf"
             echo "Converting $md -> $pdf"
             pandoc "$md" \
               -o "$pdf" \
               --pdf-engine=xelatex \
-              --syntax-highlighting=none \
+              "${highlight_flag[@]}" \
               -V geometry:margin=1in \
               -V geometry:letterpaper \
               -V fontsize=12pt \
@@ -81,7 +118,10 @@ jobs:
           python3 -c "
           from pypdf import PdfWriter
           writer = PdfWriter()
-          for pdf in ['SB16-FILLED.pdf', 'SB15A-FILLED.pdf', 'PROVISIONAL-SPEC-DRAFT.pdf', 'PATENT-FIGURES-ALL.pdf']:
+          # Cover memo and the numeral schedule were added to the package
+          # (24d8003) after this list was written. Leaving them out drops
+          # those documents the next time the job succeeds.
+          for pdf in ['SB16-FILLED.pdf', 'SB15A-FILLED.pdf', 'COVER-MEMO.pdf', 'PROVISIONAL-SPEC-DRAFT.pdf', 'REFERENCE-NUMERAL-SCHEDULE.pdf', 'PATENT-FIGURES-ALL.pdf']:
               try:
                   writer.append(pdf)
               except FileNotFoundError:

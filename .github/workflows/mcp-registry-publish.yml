@@ -1,5 +1,11 @@
 # DPYC MCP Registry publish (reusable) — check the listing, then publish server.json.
 #
+# DEPRECATED for new publishes. com.tollbooth-dpyc/* is published by
+# mcp-registry-fleet-publish.yml in this repository, which is where MCP_PRIVATE_KEY
+# lives (DNS login for tollbooth-dpyc.com). This file stays so existing per-server
+# `uses:` callers keep working until they dispatch that workflow instead. The steps
+# below are unchanged: GitHub OIDC, which the registry maps to io.github.lonniev/*.
+#
 # The same publish-mcp-registry.yml had been copied byte-for-byte into 20 servers. Each
 # server now carries only this caller, and a fix made here reaches all of them at once:
 #

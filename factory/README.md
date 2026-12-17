@@ -87,7 +87,9 @@ CODEOWNERS, and branch protection. Wiring those up is its own procedure, and it 
 deliberately separate from building an operator: `bootstrap-dpyc-operator` (shipped in
 `tollbooth-sample`) serves anyone who wants to run a DPYC service, while adoption binds a
 repo to *this* account — `@lonniev` as code owner, this App's key, the Porter and Journeyman
-nsecs, `io.github.lonniev/*` in the registry.
+nsecs, and a `com.tollbooth-dpyc/*` name in the Official MCP Registry. That name is
+published by `mcp-registry-fleet-publish.yml` in this repository, the only place
+`MCP_PRIVATE_KEY` is stored.
 
 See [`skills/adopt-dpyc-operator/`](../skills/adopt-dpyc-operator/SKILL.md). A repo can be a working operator and not be adopted;
 roastify-mcp was exactly that for a day — live, credentialled, serving real data, and merging

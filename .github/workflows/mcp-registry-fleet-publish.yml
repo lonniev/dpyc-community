@@ -1,0 +1,148 @@
+# DPYC MCP Registry fleet publish — one key, the whole fleet, this repository only.
+#
+# Phase 2 of the move from io.github.lonniev/* (GitHub OIDC, proved by whichever
+# repo's workflow ran) to com.tollbooth-dpyc/* (DNS, proved by the apex TXT record
+# on tollbooth-dpyc.com). MCP_PRIVATE_KEY is a secret on lonniev/dpyc-community and
+# nowhere else. Server repos do not get a copy. They ask this workflow to publish.
+#
+# Two ways in:
+#
+#   workflow_dispatch — repos ("all" or "beesknees-mcp,goodearth-mcp"), ref
+#   (empty = each repo's default branch; v0.4.9 or refs/tags/v0.4.9 also writes
+#   that version into server.json), dry_run (checkout, listing, namespace,
+#   mcp-publisher validate, and DNS login; no publish).
+#
+#   repository_dispatch type mcp-registry-publish — client_payload.repo (one
+#   allow-listed name, optionally owner-prefixed) and optional client_payload.ref.
+#   Phase 3 thin callers send this on a v* tag. A name that is not in
+#   scripts/mcp_registry_fleet.py FLEET is rejected before login.
+#
+#   gh api --method POST repos/lonniev/dpyc-community/dispatches \
+#     -f event_type=mcp-registry-publish \
+#     -f client_payload[repo]="${GITHUB_REPOSITORY#*/}" \
+#     -f client_payload[ref]="$GITHUB_REF"
+#
+# GITHUB_TOKEN cannot dispatch another repository. A caller mints the factory App
+# token it already holds (DPYC_BOT_APP_ID / DPYC_BOT_PRIVATE_KEY) with contents:write
+# on dpyc-community, and it does not check out untrusted code before that. The key
+# that signs the registry login never leaves this workflow.
+#
+# mcp-publisher is v1.8.34. v1.8.35 was tagged with no release assets (the linux
+# tarball 404s), so it cannot be cosign-verified. The pin is MCP_PUBLISHER_VERSION
+# in scripts/mcp_registry_fleet.py; this file repeats it and the test fails if the
+# two disagree. cosign-installer is pinned to the commit the registry docs use.
+#
+# Login is its own step and the only step whose environment contains
+# MCP_PRIVATE_KEY. The publish step does not receive the key, and nothing echoes it.
+# A duplicate version is "already published" for that repo. Any other per-repo
+# failure is recorded and the remaining repos still run; the job fails at the end
+# if any repo failed for a reason other than a duplicate.
+name: DPYC MCP Registry fleet publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: '"all" or comma-separated lonniev repo names (beesknees-mcp,goodearth-mcp).'
+        required: false
+        default: "all"
+        type: string
+      ref:
+        description: 'Empty = default branch. v0.4.9 or refs/tags/v0.4.9 also sets server.json version.'
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: 'Listing, namespace, validate, and DNS login. Do not publish.'
+        required: false
+        default: false
+        type: boolean
+  repository_dispatch:
+    types: [mcp-registry-publish]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-fleet-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # client_payload is read only on repository_dispatch. A manual run never
+      # evaluates it, and a dispatch never reads the workflow_dispatch inputs.
+      - name: Resolve the manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        id: plan_manual
+        env:
+          EVENT_NAME: workflow_dispatch
+          INPUT_REPOS: ${{ inputs.repos }}
+          INPUT_REF: ${{ inputs.ref }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 scripts/mcp_registry_fleet.py plan
+
+      - name: Resolve the repository dispatch
+        if: github.event_name == 'repository_dispatch'
+        id: plan_dispatch
+        env:
+          EVENT_NAME: repository_dispatch
+          DISPATCH_REPO: ${{ github.event.client_payload.repo }}
+          DISPATCH_REF: ${{ github.event.client_payload.ref }}
+        run: python3 scripts/mcp_registry_fleet.py plan
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.34
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          chmod +x mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+          test -x "$RUNNER_TEMP/mcp-publisher"
+          echo "verified mcp-publisher ${MCP_PUBLISHER_VERSION}"
+
+      # The only step that can see the registry key. DNS login proves the apex
+      # TXT record; it does not publish. A dry run logs in here too, then the
+      # next step validates server.json and skips publish.
+      - name: Authenticate to the MCP Registry (DNS)
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MCP_PRIVATE_KEY:-}" ]; then
+            echo "::error::MCP_PRIVATE_KEY is unset. It is a secret on this repository only."
+            exit 1
+          fi
+          "$RUNNER_TEMP/mcp-publisher" login dns --domain tollbooth-dpyc.com
+
+      - name: Check, then publish each server
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPOS: ${{ steps.plan_manual.outputs.repos || steps.plan_dispatch.outputs.repos }}
+          REF: ${{ steps.plan_manual.outputs.ref || steps.plan_dispatch.outputs.ref }}
+          DRY_RUN: ${{ steps.plan_manual.outputs.dry_run || steps.plan_dispatch.outputs.dry_run }}
+          SYNC_VERSION: ${{ steps.plan_manual.outputs.version || steps.plan_dispatch.outputs.version }}
+          BRANCH: ${{ steps.plan_manual.outputs.branch || steps.plan_dispatch.outputs.branch }}
+          PUBLISHER: ${{ runner.temp }}/mcp-publisher
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/mcp_registry_fleet.py publish-fleet

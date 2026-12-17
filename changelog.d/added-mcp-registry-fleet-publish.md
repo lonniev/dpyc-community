@@ -1,0 +1,1 @@
+- The Official MCP Registry fleet publishes from this repository (`mcp-registry-fleet-publish.yml`) under `com.tollbooth-dpyc/*`, so the registry key stays in one place. Servers dispatch `mcp-registry-publish` here; the older OIDC workflow remains for callers that have not moved.

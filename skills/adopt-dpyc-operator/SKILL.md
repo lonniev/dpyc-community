@@ -11,9 +11,10 @@ network, and takes sats. This skill does the other half, and it is **owner-only*
 
 Everything here binds the repo to one identity: `@lonniev` in CODEOWNERS, the factory App's
 private key, the Porter and Journeyman nsecs, reusable workflows in `lonniev/dpyc-community`,
-and an `io.github.lonniev/*` name in the MCP registry. Someone else running this would produce
-a repo that answers to a person who is not them. That is why it lives here and not in the
-public exemplar.
+and a `com.tollbooth-dpyc/*` name in the Official MCP Registry. The registry private key
+(`MCP_PRIVATE_KEY`) lives only in `dpyc-community`; a server repo does not get a copy.
+Someone else running this would produce a repo that answers to a person who is not them.
+That is why it lives here and not in the public exemplar.
 
 ## The distinction worth holding
 
@@ -45,8 +46,8 @@ Take, verbatim unless noted:
 | `.github/workflows/doctrine-lint.yml` | no |
 | `.github/workflows/release.yml` | no |
 | `.github/workflows/changelog.yml`, `scripts/changelog.py`, `changelog.d/README.md` | no — changelog fragments; `scripts/sync-changelog-fragments.sh <repo>` installs them |
-| `.github/workflows/publish-mcp-registry.yml` | no |
-| `server.json` | **yes** — name, description, repository URL, remote URL |
+| `.github/workflows/publish-mcp-registry.yml` | keep until Phase 3 — see **Registry publish** below |
+| `server.json` | **yes** — `name` is `com.tollbooth-dpyc/<server>`, plus description, repository URL, remote URL |
 | `constraints/example_*.json` | no |
 
 Diff rather than eyeball, so a newly added workflow is not silently skipped:
@@ -64,6 +65,60 @@ The note at the foot must describe *this* operator's sensitive surface, not the 
 weather service. Name the specific thing a plausible-looking edit could break. For a
 bring-your-own-key operator that is the credential gate: a default key added to the resolver
 would hand one patron's world to every caller.
+
+**Registry publish.** `server.json` `"name"` is `com.tollbooth-dpyc/<server>` (the DNS
+namespace for `tollbooth-dpyc.com`). `dpyc-community`'s
+`.github/workflows/mcp-registry-fleet-publish.yml` is what publishes it. Do not copy
+`MCP_PRIVATE_KEY` into the server repo.
+
+The exemplar may still carry `publish-mcp-registry.yml`. That caller uses GitHub OIDC,
+which the registry maps to `io.github.lonniev/*`, and it stays only so those callers do
+not break before they are replaced. Leave the file in place until that replacement. The
+replacement is a thin dispatch — no checkout — on `workflow_dispatch` and on a `v*` tag:
+
+```yaml
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint a token that can dispatch dpyc-community
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.DPYC_BOT_APP_ID }}
+          private-key: ${{ secrets.DPYC_BOT_PRIVATE_KEY }}
+          owner: lonniev
+          repositories: dpyc-community
+          permission-contents: write
+      - name: Ask the fleet publisher
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh api --method POST repos/lonniev/dpyc-community/dispatches \
+            -f event_type=mcp-registry-publish \
+            -f client_payload[repo]="${GITHUB_REPOSITORY#*/}" \
+            -f client_payload[ref]="$GITHUB_REF"
+```
+
+`GITHUB_TOKEN` cannot dispatch another repository. This App token can push to
+`dpyc-community`, which is why the job checks nothing out. A dry run from a laptop,
+without that token, is:
+
+```bash
+gh workflow run "DPYC MCP Registry fleet publish" --repo lonniev/dpyc-community \
+  -f repos=<repo> -f ref=vX.Y.Z -f dry_run=true
+```
+
+Drop `-f dry_run=true` to publish. `ref` empty uses the default branch; a `v*` tag also
+sets `server.json` `version`.
 
 ### 3. Repo settings
 ```bash
@@ -200,8 +255,9 @@ adoption is incomplete — see `factory/README.md` for the PR procedure itself.
   CI is green, and nothing announces the absent gate. Diff the exemplar's `.github/`.
 - **CODEOWNERS without branch protection.** A file that reads like a policy and enforces
   nothing.
-- **`server.json` left with the exemplar's identity.** Publishes the wrong name and endpoint
-  to the MCP registry, under your account.
+- **`server.json` left with the exemplar's identity.** Publishes the wrong name and endpoint.
+  The name has to be `com.tollbooth-dpyc/<server>`; `io.github.lonniev/*` is the old OIDC
+  namespace and the fleet publisher rejects it.
 - **Setting secrets from a harness.** Silent empties. See step 5.
 - **A Python `.gitignore` swallowing a JS app.** The exemplar's root `.gitignore` carries a
   bare `lib/` from its virtualenv section, which matches ANY directory of that name —

@@ -8,6 +8,7 @@ MCP_PRIVATE_KEY. These tests pin the policy that shell must not drift from, incl
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -21,7 +22,19 @@ import check_listing
 import doctrine_lint
 import mcp_registry_fleet as fleet
 
-from docs.model import check_workflows
+
+def _load_check_workflows():
+    """Load the checker by path. CI runs `pytest`, which does not put the repo root
+    on sys.path, so `import docs.model` fails at collection."""
+    path = REPO_ROOT / "docs" / "model" / "check_workflows.py"
+    spec = importlib.util.spec_from_file_location("check_workflows", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+check_workflows = _load_check_workflows()
 
 EXPECTED_FLEET = (
     "beesknees-mcp",

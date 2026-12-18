@@ -1,0 +1,1 @@
+- The published factory model page loads mermaid 12.4.1, the version the diagram check renders, and `docs/model/package-lock.json` is refreshed through playwright 1.66.1.

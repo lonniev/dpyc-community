@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/members.schema.json",
   "version": "1.1.0",
-  "updated_at": "2026-12-05T00:23:10Z",
+  "updated_at": "2026-12-22T03:30:57Z",
   "members": [
     {
       "npub": "npub1l94pd4qu4eszrl6ek032ftcnsu3tt9a7xvq2zp7eaxeklp6mrpzssmq8pf",
@@ -141,6 +141,22 @@
       "services": [],
       "upstream_authority_npub": "npub157hmysd6sw7m8kkldycnnc74mssxp9nweddk2p5sw9l2nktr950qyxrenn",
       "notes": "Retired from service listings. The record is kept (status inactive, in good standing) but this Operator is not serving: the Tailscale development endpoint (lonnies-mini.tailee8e94.ts.net) has been withdrawn, and the intended production endpoint (https://fermyon.tollbooth-dpyc.com/mcp) was never brought live. Spin/WASI implementation (tollbooth-wasmcp host); same operator source as tollbooth-sample. Originally registered 2026-07-02 via the Authority-mediated operator registration protocol."
+    },
+    {
+      "npub": "npub1h2d83qpmmzmul42exhrsqxrntmfvzrhjww7ctnvej4pjvnpz5pqqj2lu0m",
+      "role": "operator",
+      "status": "active",
+      "member_since": "2026-12-22",
+      "display_name": "AgenticPay MCP",
+      "services": [
+        {
+          "name": "AgenticPay MCP",
+          "url": "https://agentic-pay-mcp.fastmcp.app/mcp",
+          "description": "MCP Operator registered under Authority npub1fuhq0clgzhh..."
+        }
+      ],
+      "upstream_authority_npub": "npub1fuhq0clgzhhkuhywe8c5c5hdnnkzlhedesy6e35x2aucz6xy9c6s6mhv7z",
+      "notes": "Registered via Authority-mediated operator registration protocol"
     },
     {
       "npub": "npub1j9gkp8wfv0c64226293fazxegcu5f7m8vkwwg0az67h250pjrcgse02t4f",

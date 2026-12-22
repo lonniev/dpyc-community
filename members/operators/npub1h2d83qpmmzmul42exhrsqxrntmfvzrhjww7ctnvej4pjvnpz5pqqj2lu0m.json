@@ -1,0 +1,16 @@
+{
+  "npub": "npub1h2d83qpmmzmul42exhrsqxrntmfvzrhjww7ctnvej4pjvnpz5pqqj2lu0m",
+  "role": "operator",
+  "status": "active",
+  "member_since": "2026-12-22",
+  "display_name": "AgenticPay MCP",
+  "services": [
+    {
+      "name": "AgenticPay MCP",
+      "url": "https://agentic-pay-mcp.fastmcp.app/mcp",
+      "description": "MCP Operator registered under Authority npub1fuhq0clgzhh..."
+    }
+  ],
+  "upstream_authority_npub": "npub1fuhq0clgzhhkuhywe8c5c5hdnnkzlhedesy6e35x2aucz6xy9c6s6mhv7z",
+  "notes": "Registered via Authority-mediated operator registration protocol"
+}

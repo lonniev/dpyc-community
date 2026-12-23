@@ -70,7 +70,11 @@ that cannot reach any relay, and clients that read this file directly.
 
 Curation — which relays belong in the set at all — remains a human decision made
 here. A relay that is merely down is demoted automatically and stays in the
-file; remove it only when it stops meeting the criteria above.
+file; remove it only when it stops meeting the criteria above, or when the
+federation agrees nothing of ours can still be sitting on it. On 2026-12-23
+four defunct relays left the set (`relay.0xchat.com`, `relay.nostr.band`,
+`relay.mostr.pub`, `nostr-pub.wellorder.net`). `relay.damus.io` stayed: a live
+probe that day still got its NIP-11 document and intermittent WSS handshakes.
 
 ## Editing the set
 

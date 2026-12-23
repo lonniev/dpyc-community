@@ -1,54 +1,38 @@
 {
   "$schema": "./schemas/relays.schema.json",
-  "version": "1.3.1",
-  "updated_at": "2026-12-08T22:39:00Z",
+  "version": "1.4.0",
+  "updated_at": "2026-12-23T02:21:00Z",
   "relays": [
     {
       "url": "wss://relay.primal.net",
-      "notes": "PRIMARY on the strongest evidence available: the only relay that answered goodearth-mcp from Horizon on 2026-09-02 while four others returned 403, 502, 503 and a timeout. Accepts kind-30078 and serves it back. An operator runs in a datacenter, so datacenter reachability is the measurement that counts.",
+      "notes": "PRIMARY on the strongest evidence available: the only relay that answered goodearth-mcp from Horizon on 2026-09-02 while four others returned 403, 502, 503 and a timeout. Accepts kind-30078 and serves it back. An operator runs in a datacenter, so datacenter reachability is the measurement that counts. Reconfirmed 2026-12-23 from a cloud VM: DNS, NIP-11 (strfry 1.1.3) and WSS handshake all succeeded; ChartRemotely-agent v0.3.44 subscribed cleanly from a residential Mac mini on 2026-12-22.",
       "primary": true
     },
     {
-      "url": "wss://nostr-pub.wellorder.net",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
-    },
-    {
       "url": "wss://offchain.pub",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
+      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them. Reconfirmed 2026-12-23 from a cloud VM: NIP-11 and WSS handshake succeeded; ChartRemotely-agent subscribed cleanly from a residential Mac mini on 2026-12-22."
     },
     {
       "url": "wss://nostr.mom",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
-    },
-    {
-      "url": "wss://relay.mostr.pub",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
+      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them. Reconfirmed 2026-12-23 from a cloud VM: NIP-11 and WSS handshake succeeded; ChartRemotely-agent subscribed cleanly from a residential Mac mini on 2026-12-22."
     },
     {
       "url": "wss://nostr.oxtr.dev",
-      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them."
-    },
-    {
-      "url": "wss://relay.0xchat.com",
-      "notes": "RANKED LOW on operator-side evidence: 403 Forbidden (Cloudflare) to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Still a member: rank is a measurement, membership is a commitment."
-    },
-    {
-      "url": "wss://relay.damus.io",
-      "notes": "RANKED LOW on operator-side evidence: 503 Service Unavailable to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Still a member: rank is a measurement, membership is a commitment."
+      "notes": "Accepted a kind-30078 write and served it back, measured 2026-09-02 from a residential IP. Behaviour from an operator's datacenter is UNVERIFIED \u2014 ranked above the relays known to refuse datacenters, below the one known to accept them. Reconfirmed 2026-12-23 from a cloud VM: NIP-11 and WSS handshake succeeded; ChartRemotely-agent subscribed cleanly from a residential Mac mini on 2026-12-22."
     },
     {
       "url": "wss://nos.lol",
-      "notes": "RANKED LOW on operator-side evidence: 502 Bad Gateway to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Still a member: rank is a measurement, membership is a commitment."
+      "notes": "RANKED LOW on operator-side evidence: 502 Bad Gateway to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Reconfirmed 2026-12-23 from a cloud VM: NIP-11 and WSS handshake succeeded; ChartRemotely-agent subscribed cleanly from a residential Mac mini on 2026-12-22. Still a member: rank is a measurement, membership is a commitment."
     },
     {
-      "url": "wss://relay.nostr.band",
-      "notes": "RANKED LOW on operator-side evidence: connection timed out to goodearth-mcp running on Horizon, 2026-09-02, during a bootstrap it could not complete. Answers a residential IP normally, which is why it once measured well \u2014 reachability depends on where you ask from. Still a member: rank is a measurement, membership is a commitment."
+      "url": "wss://relay.damus.io",
+      "notes": "RANKED LOW, and kept. On 2026-09-02 it returned 503 to goodearth-mcp on Horizon. On 2026-12-22 ChartRemotely-agent on a residential Mac mini failed the subscribe with TLS denied. On 2026-12-23 from a cloud VM the hostname still resolved, NIP-11 returned the damus strfry document, and WSS handshakes succeeded intermittently (Cloudflare 503 on the rest). A flaky relay is demoted; it leaves only when nothing of ours can still be sitting on it. Damus is still answering, so it stays."
     },
     {
       "url": "wss://relay.snort.social",
-      "notes": "RANKED LAST: NIP-11 on 2026-12-08 reports software \"memlay\" v0.2.0, \"High-performance in-memory Nostr relay\" (NIPs 1, 9 and 11; idle_timeout 10). It acknowledges writes and answers reads, but keeps events only in memory, so a courier DM or reply, a bootstrap config or an audit event can vanish before anyone fetches it. Measured 2026-12-08 from a cloud VM with throwaway keys: kept wraps for 30 minutes, but acknowledged and never served a wrap backdated 46 hours or more. tollbooth-dpyc refuses it as a courier rendezvous by its NIP-11 document. Still a member: rank is a measurement, membership is a commitment."
+      "notes": "RANKED LAST: NIP-11 on 2026-12-08 reports software \"memlay\" v0.2.0, \"High-performance in-memory Nostr relay\" (NIPs 1, 9 and 11; idle_timeout 10). It acknowledges writes and answers reads, but keeps events only in memory, so a courier DM or reply, a bootstrap config or an audit event can vanish before anyone fetches it. Measured 2026-12-08 from a cloud VM with throwaway keys: kept wraps for 30 minutes, but acknowledged and never served a wrap backdated 46 hours or more. tollbooth-dpyc refuses it as a courier rendezvous by its NIP-11 document. Reconfirmed 2026-12-23: NIP-11 still reports memlay 0.2.0 and the WSS handshake succeeded. Still a member: rank is a measurement, membership is a commitment."
     }
   ],
-  "caveat": "Relays must both accept writes and serve reads, and reachability is measured FROM SOMEWHERE. Cloudflare-fronted relays serve residential IPs and refuse datacenter ones: on 2026-09-02, relay.0xchat.com returned 403 and relay.damus.io 503 to an operator on Horizon while both answered a laptop normally. Rank on what operators actually observe, not on what a workstation can reach.",
-  "order_policy": "This list ORDERS relays; it never eliminates them. No relay is perfect, so a policy that removes the imperfect ones converges on an empty list and an operator with nowhere to read its credentials. Operators report the relays that failed them (the Oracle's report_relay_failure); the most-flagged sink toward the bottom and the dependable rise. Rank is a measurement and changes freely. Membership is a commitment and only grows \u2014 a relay leaves only when the federation agrees nothing of ours can still be sitting on it."
+  "caveat": "Relays must both accept writes and serve reads, and reachability is measured FROM SOMEWHERE. Cloudflare-fronted relays serve residential IPs and refuse datacenter ones: on 2026-09-02, relay.0xchat.com returned 403 and relay.damus.io 503 to an operator on Horizon while both answered a laptop normally. Rank on what operators actually observe, not on what a workstation can reach. On 2026-12-22 a residential Mac mini failed five listed relays; on 2026-12-23 four of those were confirmed defunct and left the set, while relay.damus.io still answered NIP-11 and intermittent WSS and stayed.",
+  "order_policy": "This list ORDERS relays. Rank is a measurement and changes freely. Membership is a commitment: a relay that is merely down, flaky, or refusing one vantage point is demoted and stays, because events of ours may still be sitting on it. A relay leaves only when the federation agrees nothing of ours can still be sitting on it \u2014 the hostname no longer resolves, the origin no longer speaks Nostr, or the listed URL no longer completes a relay handshake. On 2026-12-23 four such relays left: relay.0xchat.com (NXDOMAIN), relay.nostr.band (TLS handshake fails), relay.mostr.pub (HTTP 301 to relay.ditto.pub; WSS handshake fails), and nostr-pub.wellorder.net (HTTP 503, no relay process)."
 }

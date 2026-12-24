@@ -96,3 +96,11 @@ def test_worker_http_suite():
         check=True,
         cwd=ROOT,
     )
+
+
+def test_every_pubkey_lists_the_first_party_relay_first():
+    """relays.json 1.5.0: the NIP-05 relays map offers wss://relay.tollbooth-dpyc.org first."""
+    doc = nip05.assemble_nip05(NAMES, RELAYS)
+    assert len(doc["relays"]) == 20
+    for pubkey in LIVE_NAMES.values():
+        assert doc["relays"][pubkey][0] == "wss://relay.tollbooth-dpyc.org"

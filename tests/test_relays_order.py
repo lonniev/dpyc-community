@@ -25,7 +25,13 @@ def test_every_relay_is_listed_once_and_is_wss():
 def test_the_primary_relay_is_first():
     primaries = [r["url"] for r in RELAYS["relays"] if r.get("primary")]
     assert primaries == [URLS[0]]
-    assert URLS[0] == "wss://relay.primal.net"
+    assert URLS[0] == "wss://relay.tollbooth-dpyc.org"
+
+
+def test_the_first_party_relay_leads_and_primal_is_the_first_fallback():
+    """v1.5.0 puts the federation's own relay first; primal keeps its rank among third parties."""
+    assert RELAYS["version"] == "1.5.0"
+    assert URLS[:2] == ["wss://relay.tollbooth-dpyc.org", "wss://relay.primal.net"]
 
 
 def test_an_in_memory_relay_is_ranked_last_and_stays_a_member():

@@ -44,6 +44,14 @@ describe("NIP-05 assembly", () => {
       assert.equal(doc.relays[pubkey].at(-1), "wss://relay.tollbooth-dpyc.org");
     }
   });
+
+  it("lists wss://relay.tollbooth-dpyc.org first for every pubkey (relays.json 1.5.0)", () => {
+    const doc = assembleNip05(namesDoc, relaysDoc);
+    assert.equal(relayUrls[0], "wss://relay.tollbooth-dpyc.org");
+    for (const pubkey of Object.values(doc.names)) {
+      assert.equal(doc.relays[pubkey][0], "wss://relay.tollbooth-dpyc.org");
+    }
+  });
 });
 
 describe("NIP-05 HTTP", () => {

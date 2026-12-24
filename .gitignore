@@ -7,3 +7,8 @@ __pycache__/
 
 # nomograph-sysml knowledge-graph index (regenerate with: sysml index docs/model/)
 .nomograph/
+
+# Cloudflare Worker local state
+node_modules/
+.wrangler/
+infra/nip05-worker/dist/

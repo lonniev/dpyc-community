@@ -1,0 +1,48 @@
+# NIP-05 Worker for tollbooth-dpyc.org.
+# No secrets. Test on workers.dev first; attach the custom domain only after
+# the zone is on Cloudflare. See README.md for the zero-downtime cutover.
+
+name = "tollbooth-dpyc-nip05"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+
+[observability]
+enabled = true
+
+  [observability.logs]
+  enabled = true
+  head_sampling_rate = 1
+
+  [observability.traces]
+  enabled = true
+  head_sampling_rate = 0.05
+
+# Production hostname. workers_dev stays true so a pre-cutover deploy can still
+# be checked at *.workers.dev. Custom Domains require tollbooth-dpyc.org to be
+# an active Cloudflare zone; leave this commented until that is true.
+#
+# [[routes]]
+# pattern = "tollbooth-dpyc.org"
+# custom_domain = true
+
+[env.production]
+name = "tollbooth-dpyc-nip05"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+
+  [env.production.observability]
+  enabled = true
+
+    [env.production.observability.logs]
+    enabled = true
+    head_sampling_rate = 1
+
+    [env.production.observability.traces]
+    enabled = true
+    head_sampling_rate = 0.05
+
+  [[env.production.routes]]
+  pattern = "tollbooth-dpyc.org"
+  custom_domain = true

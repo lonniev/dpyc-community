@@ -12,6 +12,10 @@ Raw URL clients fetch:
 https://raw.githubusercontent.com/lonniev/dpyc-community/main/relays.json
 ```
 
+The NIP-05 document at `tollbooth-dpyc.org/.well-known/nostr.json` publishes the
+same URL list under `relays`, assembled from this file. Adding a relay here is
+enough; the 20 name entries do not need a matching edit.
+
 ## Curation criteria
 
 A relay belongs on this list only if it meets **all** of these:

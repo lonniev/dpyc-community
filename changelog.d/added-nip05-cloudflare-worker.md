@@ -1,0 +1,1 @@
+- `infra/nostr.json` now holds all 20 live NIP-05 names for `tollbooth-dpyc.org`, and a Cloudflare Worker in `infra/nip05-worker/` serves `/.well-known/nostr.json` with the relays map assembled from `relays.json`. The well-known path is always HTTP 200; other paths 301 to `https://tollbooth-dpyc.com`.

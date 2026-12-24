@@ -1,12 +1,16 @@
 {
   "$schema": "./schemas/relays.schema.json",
-  "version": "1.4.0",
-  "updated_at": "2026-12-23T02:21:00Z",
+  "version": "1.5.0",
+  "updated_at": "2026-12-24T20:38:19Z",
   "relays": [
     {
-      "url": "wss://relay.primal.net",
-      "notes": "PRIMARY on the strongest evidence available: the only relay that answered goodearth-mcp from Horizon on 2026-09-02 while four others returned 403, 502, 503 and a timeout. Accepts kind-30078 and serves it back. An operator runs in a datacenter, so datacenter reachability is the measurement that counts. Reconfirmed 2026-12-23 from a cloud VM: DNS, NIP-11 (strfry 1.1.3) and WSS handshake all succeeded; ChartRemotely-agent v0.3.44 subscribed cleanly from a residential Mac mini on 2026-12-22.",
+      "url": "wss://relay.tollbooth-dpyc.org",
+      "notes": "PRIMARY from v1.5.0: the federation's own relay (lonniev/tollbooth-relay, Nosflare on Cloudflare Workers + Durable Objects), live 2026-12-24. First-party, so its uptime is ours to keep rather than a third party's to measure. Unlike the third-party relays it is not open for every write: general writes are limited to Tollbooth DPYC NIP-05 pubkeys (NIP-11 limitation.restricted_writes true), while NIP-59 gift wraps (kind 1059) are open to any sender and readable only with a #p filter, which is what Secure Courier credential DMs from arbitrary patron npubs need. Pay-to-relay and AUTH are off. Verified 2026-12-24: NIP-11 served over valid TLS and the WSS handshake completed.",
       "primary": true
+    },
+    {
+      "url": "wss://relay.primal.net",
+      "notes": "Was primary through v1.4.0 on the strongest third-party evidence available: the only relay that answered goodearth-mcp from Horizon on 2026-09-02 while four others returned 403, 502, 503 and a timeout. Accepts kind-30078 and serves it back. An operator runs in a datacenter, so datacenter reachability is the measurement that counts. Reconfirmed 2026-12-23 from a cloud VM: DNS, NIP-11 (strfry 1.1.3) and WSS handshake all succeeded; ChartRemotely-agent v0.3.44 subscribed cleanly from a residential Mac mini on 2026-12-22."
     },
     {
       "url": "wss://offchain.pub",

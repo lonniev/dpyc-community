@@ -1,0 +1,1 @@
+- `wss://relay.tollbooth-dpyc.org`, the federation's own relay, joins `relays.json` as the first entry and new primary (v1.5.0); `relay.primal.net` becomes the first fallback and `relay.snort.social` stays last. The NIP-05 `relays` map served at `tollbooth-dpyc.org/.well-known/nostr.json` is assembled from `relays.json`, so every pubkey now lists the first-party relay first.

@@ -35,6 +35,17 @@ strand the flow, so such relays are excluded even when they are individually
 excellent (e.g. `nostr.wine`, which is paid; profile-only relays like
 `purplepag.es`).
 
+## First-party relay
+
+Since `relays.json` 1.5.0 (2026-12-24), `wss://relay.tollbooth-dpyc.org` — the
+federation's own relay (`lonniev/tollbooth-relay`) — is first and flagged
+`primary: true`, with `relay.primal.net` as the first fallback. It differs from
+the third-party members on criterion 2: general writes are limited to Tollbooth
+DPYC NIP-05 pubkeys, while NIP-59 gift wraps (kind 1059), the envelopes Secure
+Courier credential DMs travel in, are open to any sender. It is listed because
+it is ours to keep reliable, not because it is an open relay for arbitrary
+writes.
+
 ## Client behavior
 
 Clients cache the fetched list and refresh only when their **cache is older than

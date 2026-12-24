@@ -48,6 +48,7 @@ LIVE_NAMES = {
     "fielddata": "153c75f44325760826e3bce0a2832727f1acb79af8563579fad1376ed5efa118",
     "options-trader": "ef77ce72c5d91702cdda2f1ac83706d6f4aec73ba8eddea2f806baa654791836",
     "lonnie-patron": "694a5d44e800667c50b55e6df32cccebf8c336683bc112608067db26feb4f63c",
+    "lonnie-agent": "04040788950193e07536f8aebe609129dc6138f5e3ac0b3632264f360199f537",
     "newengland-authority": "a7afb241ba83bdb3dadf693139e3d5dc2060966ecb5b650690717ea9d9632d1e",
     "northamerica-authority": "1737bdd3ae99cf672ae2d3739248230b9e9171851b0433262ce5691210026361",
     "penultimate-authority": "4f2e07e3e815ef6e5c8ec9f14c52ed9cec2fdf2dcc09acc68657798168c42e35",
@@ -55,10 +56,10 @@ LIVE_NAMES = {
 }
 
 
-def test_repo_nostr_json_matches_the_live_twenty_names():
+def test_repo_nostr_json_matches_the_published_names():
     assert nip05.names_map(NAMES) == LIVE_NAMES
-    assert len(LIVE_NAMES) == 20
-    assert len(set(LIVE_NAMES.values())) == 20
+    assert len(LIVE_NAMES) == 21
+    assert len(set(LIVE_NAMES.values())) == 21
 
 
 def test_relays_map_is_generated_from_relays_json():
@@ -101,6 +102,6 @@ def test_worker_http_suite():
 def test_every_pubkey_lists_the_first_party_relay_first():
     """relays.json 1.5.0: the NIP-05 relays map offers wss://relay.tollbooth-dpyc.org first."""
     doc = nip05.assemble_nip05(NAMES, RELAYS)
-    assert len(doc["relays"]) == 20
+    assert len(doc["relays"]) == 21
     for pubkey in LIVE_NAMES.values():
         assert doc["relays"][pubkey][0] == "wss://relay.tollbooth-dpyc.org"

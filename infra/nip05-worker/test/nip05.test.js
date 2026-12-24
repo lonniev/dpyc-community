@@ -28,11 +28,11 @@ async function jsonBody(response) {
 describe("NIP-05 assembly", () => {
   it("maps every published pubkey to the relays.json URL list", () => {
     const doc = assembleNip05(namesDoc, relaysDoc);
-    assert.equal(Object.keys(doc.names).length, 20);
+    assert.equal(Object.keys(doc.names).length, 21);
     for (const pubkey of Object.values(doc.names)) {
       assert.deepEqual(doc.relays[pubkey], relayUrls);
     }
-    assert.equal(Object.keys(doc.relays).length, 20);
+    assert.equal(Object.keys(doc.relays).length, 21);
   });
 
   it("picks up a new relay URL from relays.json without editing names", () => {
@@ -65,7 +65,7 @@ describe("NIP-05 HTTP", () => {
     assert.equal(response.headers.get("Location"), null);
     const body = await jsonBody(response);
     assert.deepEqual(body.names, namesDoc.names);
-    assert.equal(Object.keys(body.names).length, 20);
+    assert.equal(Object.keys(body.names).length, 21);
     for (const pubkey of Object.values(body.names)) {
       assert.deepEqual(body.relays[pubkey], relayUrls);
     }

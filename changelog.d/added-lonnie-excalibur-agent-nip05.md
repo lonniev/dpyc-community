@@ -1,0 +1,1 @@
+- `infra/nostr.json` publishes `lonnie-agent` (`04040788950193e07536f8aebe609129dc6138f5e3ac0b3632264f360199f537`), the bot-labeled Nostr agent eXcalibur holds for Lonnie's patron npub, so `lonnie-agent@tollbooth-dpyc.org` resolves and `wss://relay.tollbooth-dpyc.org` allowlists the agent's writes.

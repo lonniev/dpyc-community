@@ -1,36 +1,24 @@
-"""NIP-05 names, relays-map assembly, and the Cloudflare Worker handler."""
+"""The frozen NIP-05 snapshot and the retirement of the in-repo NIP-05 Worker.
+
+tollbooth-relay serves https://tollbooth-dpyc.org/.well-known/nostr.json from its
+D1 (see infra/NIP05.md). infra/archive/nostr.json is the snapshot its migration
+0002 backfilled; these tests keep it a valid seed and keep the retired serving
+paths from coming back unnoticed.
+"""
 
 from __future__ import annotations
 
-import importlib.util
 import json
-import subprocess
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAMES = json.loads((ROOT / "infra" / "nostr.json").read_text())
-RELAYS = json.loads((ROOT / "relays.json").read_text())
-WORKER_TEST = ROOT / "infra" / "nip05-worker" / "test" / "nip05.test.js"
+SNAPSHOT = json.loads((ROOT / "infra" / "archive" / "nostr.json").read_text())
+LOCAL_PART = re.compile(r"^[a-z0-9._-]{1,64}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
-# Live document at https://tollbooth-dpyc.org/.well-known/nostr.json on 2026-12-24.
-# Every handle and hex pubkey was checked against that response. Eighteen match
-# a members/ record; options-trader and lonnie-patron are published identities
-# that are not registry members, and they stay because the live file is the
-# source of the current mapping.
-
-
-def _build_nip05():
-    spec = importlib.util.spec_from_file_location(
-        "build_nip05", ROOT / "scripts" / "build_nip05.py"
-    )
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-nip05 = _build_nip05()
-
+# Published at https://tollbooth-dpyc.org/.well-known/nostr.json on 2026-12-24,
+# the day tollbooth-relay took the document over.
 LIVE_NAMES = {
     "prime-curator": "f96a16d41cae6021ff59b3e2a4af138722b597be3300a107d9e9b36f875b1845",
     "goodearth": "a8edc063f47e37e351fe95c31192defa2e4e60ce1cbe34765adfc53b82fef6ae",
@@ -56,52 +44,21 @@ LIVE_NAMES = {
 }
 
 
-def test_repo_nostr_json_matches_the_published_names():
-    assert nip05.names_map(NAMES) == LIVE_NAMES
+def test_snapshot_is_the_published_set_at_handover():
+    assert SNAPSHOT["names"] == LIVE_NAMES
     assert len(LIVE_NAMES) == 21
-    assert len(set(LIVE_NAMES.values())) == 21
 
 
-def test_relays_map_is_generated_from_relays_json():
-    doc = nip05.assemble_nip05(NAMES, RELAYS)
-    urls = nip05.relay_urls(RELAYS)
-    assert urls == [entry["url"] for entry in RELAYS["relays"]]
-    assert set(doc["relays"]) == set(LIVE_NAMES.values())
-    for pubkey in LIVE_NAMES.values():
-        assert doc["relays"][pubkey] == urls
+def test_snapshot_is_a_valid_tollbooth_relay_seed():
+    names = SNAPSHOT["names"]
+    assert all(LOCAL_PART.match(n) for n in names), "names must be lowercase NIP-05 local-parts"
+    assert all(HEX64.match(pk) for pk in names.values()), "pubkeys must be lowercase 64-hex"
+    assert len(set(names.values())) == len(names), "one name per pubkey"
 
 
-def test_adding_a_relay_is_a_relays_json_change_only():
-    extra = {
-        "relays": [*RELAYS["relays"], {"url": "wss://relay.tollbooth-dpyc.org"}],
-    }
-    doc = nip05.assemble_nip05(NAMES, extra)
-    for pubkey in LIVE_NAMES.values():
-        assert doc["relays"][pubkey][-1] == "wss://relay.tollbooth-dpyc.org"
-        assert doc["relays"][pubkey][:-1] == nip05.relay_urls(RELAYS)
-
-
-def test_name_filter_is_case_insensitive_and_unknown_is_empty():
-    hit = nip05.assemble_nip05(NAMES, RELAYS, "GoodEarth")
-    assert hit["names"] == {"goodearth": LIVE_NAMES["goodearth"]}
-    assert hit["relays"] == {LIVE_NAMES["goodearth"]: nip05.relay_urls(RELAYS)}
-
-    miss = nip05.assemble_nip05(NAMES, RELAYS, "nobody")
-    assert miss == {"names": {}, "relays": {}}
-
-
-def test_worker_http_suite():
-    """CORS, ?name=, no redirect on the well-known path, 301 on /."""
-    subprocess.run(
-        ["node", "--test", str(WORKER_TEST)],
-        check=True,
-        cwd=ROOT,
-    )
-
-
-def test_every_pubkey_lists_the_first_party_relay_first():
-    """relays.json 1.5.0: the NIP-05 relays map offers wss://relay.tollbooth-dpyc.org first."""
-    doc = nip05.assemble_nip05(NAMES, RELAYS)
-    assert len(doc["relays"]) == 21
-    for pubkey in LIVE_NAMES.values():
-        assert doc["relays"][pubkey][0] == "wss://relay.tollbooth-dpyc.org"
+def test_the_retired_serving_paths_stay_retired():
+    assert not (ROOT / "infra" / "nostr.json").exists()
+    assert not (ROOT / "infra" / "nip05-worker").exists()
+    assert not (ROOT / "scripts" / "build_nip05.py").exists()
+    assert not (ROOT / "infra" / "nip05-stack.yaml").exists()
+    assert "tollbooth-relay" in (ROOT / "infra" / "NIP05.md").read_text()

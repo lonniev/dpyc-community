@@ -12,9 +12,10 @@ Raw URL clients fetch:
 https://raw.githubusercontent.com/lonniev/dpyc-community/main/relays.json
 ```
 
-The NIP-05 document at `tollbooth-dpyc.org/.well-known/nostr.json` publishes the
-same URL list under `relays`, assembled from this file. Adding a relay here is
-enough; the 20 name entries do not need a matching edit.
+The NIP-05 document at `tollbooth-dpyc.org/.well-known/nostr.json` is served by
+`lonniev/tollbooth-relay` from its D1 (see [`infra/NIP05.md`](infra/NIP05.md)). It
+publishes this URL list under `relays` through the relay's `NIP05_RELAYS` var, so
+when this file changes, mirror the new order in `tollbooth-relay/wrangler.toml`.
 
 ## Curation criteria
 
@@ -40,8 +41,8 @@ excellent (e.g. `nostr.wine`, which is paid; profile-only relays like
 Since `relays.json` 1.5.0 (2026-12-24), `wss://relay.tollbooth-dpyc.org` — the
 federation's own relay (`lonniev/tollbooth-relay`) — is first and flagged
 `primary: true`, with `relay.primal.net` as the first fallback. It differs from
-the third-party members on criterion 2: general writes are limited to Tollbooth
-DPYC NIP-05 pubkeys, while NIP-59 gift wraps (kind 1059), the envelopes Secure
+the third-party members on criterion 2: general writes are limited to its D1
+allowlist (Tollbooth DPYC operator keys and the agents they vouch for via NIP-86), while NIP-59 gift wraps (kind 1059), the envelopes Secure
 Courier credential DMs travel in, are open to any sender. It is listed because
 it is ours to keep reliable, not because it is an open relay for arbitrary
 writes.

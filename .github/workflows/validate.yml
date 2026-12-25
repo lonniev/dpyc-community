@@ -50,9 +50,6 @@ jobs:
       - name: Relays registry matches its schema
         run: python scripts/validate_relays.py
 
-      - name: NIP-05 names assemble with the relays.json URL list
-        run: python scripts/build_nip05.py > /dev/null
-
       # network-status.json has no schema (its shape is owned by
       # scripts/generate_network_status.py, which is unit-tested). What it DOES
       # need is to stay parseable and to keep the human-authored fields the

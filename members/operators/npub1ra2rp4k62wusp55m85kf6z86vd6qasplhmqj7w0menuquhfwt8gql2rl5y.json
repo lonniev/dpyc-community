@@ -1,0 +1,16 @@
+{
+  "npub": "npub1ra2rp4k62wusp55m85kf6z86vd6qasplhmqj7w0menuquhfwt8gql2rl5y",
+  "role": "operator",
+  "status": "active",
+  "member_since": "2026-12-26",
+  "display_name": "npub1ra2rp4k62wu...",
+  "services": [
+    {
+      "name": "npub1ra2rp4k62wu...",
+      "url": "https://performantrelay-mcp.fastmcp.app/mcp",
+      "description": "MCP Operator registered under Authority npub1fuhq0clgzhh..."
+    }
+  ],
+  "upstream_authority_npub": "npub1fuhq0clgzhhkuhywe8c5c5hdnnkzlhedesy6e35x2aucz6xy9c6s6mhv7z",
+  "notes": "Registered via Authority-mediated operator registration protocol"
+}

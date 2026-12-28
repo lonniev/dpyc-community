@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/members.schema.json",
   "version": "1.1.0",
-  "updated_at": "2026-12-26T22:46:31Z",
+  "updated_at": "2026-12-28T22:19:06Z",
   "members": [
     {
       "npub": "npub1l94pd4qu4eszrl6ek032ftcnsu3tt9a7xvq2zp7eaxeklp6mrpzssmq8pf",
@@ -330,6 +330,22 @@
           "name": "FieldData MCP",
           "url": "https://fielddata-mcp.fastmcp.app/mcp",
           "description": "What your own ground actually measured: readings, history and daily summaries from your own weather station and soil probes, read under your own vendor keys."
+        }
+      ],
+      "upstream_authority_npub": "npub157hmysd6sw7m8kkldycnnc74mssxp9nweddk2p5sw9l2nktr950qyxrenn",
+      "notes": "Registered via Authority-mediated operator registration protocol"
+    },
+    {
+      "npub": "npub1zf4gxuldel626h6h0ms5mrzmgtnpcj6vpyfvwmle3ghmkpmtn7uqk3jg37",
+      "role": "operator",
+      "status": "active",
+      "member_since": "2026-12-28",
+      "display_name": "npub1zf4gxuldel6...",
+      "services": [
+        {
+          "name": "npub1zf4gxuldel6...",
+          "url": "https://foliosteward-mcp.fastmcp.app/mcp",
+          "description": "MCP Operator registered under Authority npub157hmysd6sw7..."
         }
       ],
       "upstream_authority_npub": "npub157hmysd6sw7m8kkldycnnc74mssxp9nweddk2p5sw9l2nktr950qyxrenn",

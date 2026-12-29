@@ -30,7 +30,8 @@
 # mcp-publisher is v1.8.34. v1.8.35 was tagged with no release assets (the linux
 # tarball 404s), so it cannot be cosign-verified. The pin is MCP_PUBLISHER_VERSION
 # in scripts/mcp_registry_fleet.py; this file repeats it and the test fails if the
-# two disagree. cosign-installer is pinned to the commit the registry docs use.
+# two disagree. cosign-installer is pinned to a commit SHA; the test reads that
+# pin from this file and checks it against COSIGN_INSTALLER_SHA.
 #
 # Login is its own step and the only step whose environment contains
 # MCP_PRIVATE_KEY. The publish step does not receive the key, and nothing echoes it.

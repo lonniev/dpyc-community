@@ -1,0 +1,1 @@
+- The MCP Registry fleet publish workflow installs sigstore/cosign-installer v4.1.4, and the pin test reads that commit from the workflow instead of expecting a hardcoded older SHA.

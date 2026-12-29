@@ -35,8 +35,9 @@ from check_listing import listing_problems
 # The workflow pins the same string; tests refuse a drift between the two.
 MCP_PUBLISHER_VERSION = "v1.8.34"
 
-# sigstore/cosign-installer v4.1.2, the commit the official registry docs pin.
-COSIGN_INSTALLER_SHA = "6f9f17788090df1f26f669e9d70d6ae9567deba6"
+# sigstore/cosign-installer v4.1.4. The workflow pins the same commit; tests
+# read the pin from the workflow and refuse a drift between the two.
+COSIGN_INSTALLER_SHA = "881c63bd87e38389154debd8331404ce7ca8a3ab"
 
 NAMESPACE_PREFIX = "com.tollbooth-dpyc/"
 DOMAIN = "tollbooth-dpyc.com"

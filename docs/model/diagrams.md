@@ -17,9 +17,9 @@ signed, patron-authenticated call rather than a database connection.
 ```mermaid
 flowchart TB
     subgraph SRC["📦 Source of truth — lonniev/dpyc-community"]
-        RW["📜 Reusable workflows<br/><code>.github/workflows/*.yml</code><br/><i>workflow_call · human-only skeletons</i>"]:::src
-        PR["📝 Role prompts<br/><code>factory/*.prompt.md</code><br/><i>crew-editable by PR</i>"]:::src
-        CA["🧩 Composite actions<br/><code>resolve-model · funding-sentinel</code>"]:::src
+        RW["📜 Reusable workflows<br/>.github/workflows/*.yml<br/><i>workflow_call · human-only skeletons</i>"]:::src
+        PR["📝 Role prompts<br/>factory/*.prompt.md<br/><i>crew-editable by PR</i>"]:::src
+        CA["🧩 Composite actions<br/>resolve-model · funding-sentinel"]:::src
         DL{{"🚧 doctrine_lint.py<br/><i>the tripwires</i>"}}:::det
         SC["🛠 sync-callers · apply_labels · require_ci_checks"]:::src
     end

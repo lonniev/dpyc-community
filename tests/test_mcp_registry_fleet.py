@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -472,7 +473,9 @@ def test_workflow_pins_cosign_and_never_prints_the_key():
     joined = "\n".join(code)
     assert f"MCP_PUBLISHER_VERSION: {fleet.MCP_PUBLISHER_VERSION}" in text
     assert fleet.MCP_PUBLISHER_VERSION == "v1.8.34"
-    assert f"sigstore/cosign-installer@{fleet.COSIGN_INSTALLER_SHA}" in joined
+    pin = re.search(r"sigstore/cosign-installer@([0-9a-f]{40})\b", joined)
+    assert pin, "mcp-registry-fleet-publish.yml must pin sigstore/cosign-installer to a commit SHA"
+    assert pin.group(1) == fleet.COSIGN_INSTALLER_SHA
     assert "cosign verify-blob" in joined
     assert "--bundle" in joined
     assert fleet.PUBLISHER_CERTIFICATE_IDENTITY.endswith(fleet.MCP_PUBLISHER_VERSION)

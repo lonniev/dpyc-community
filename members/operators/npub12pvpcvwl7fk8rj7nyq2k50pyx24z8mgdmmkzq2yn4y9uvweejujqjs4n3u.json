@@ -1,0 +1,16 @@
+{
+  "npub": "npub12pvpcvwl7fk8rj7nyq2k50pyx24z8mgdmmkzq2yn4y9uvweejujqjs4n3u",
+  "role": "operator",
+  "status": "active",
+  "member_since": "2026-12-29",
+  "display_name": "npub12pvpcvwl7fk...",
+  "services": [
+    {
+      "name": "npub12pvpcvwl7fk...",
+      "url": "https://homedata-mcp.fastmcp.app/mcp",
+      "description": "MCP Operator registered under Authority npub157hmysd6sw7..."
+    }
+  ],
+  "upstream_authority_npub": "npub157hmysd6sw7m8kkldycnnc74mssxp9nweddk2p5sw9l2nktr950qyxrenn",
+  "notes": "Registered via Authority-mediated operator registration protocol"
+}

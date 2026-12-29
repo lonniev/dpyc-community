@@ -6,7 +6,7 @@ is the allow-list and the per-repo policy behind
 which git ref to check out, when a tag rewrites `server.json` `version`, and how a
 registry "duplicate version" answer differs from a real failure.
 
-The 20 names are the registry fleet. They are not `network-status.json` and not the
+The 23 names are the registry fleet. They are not `network-status.json` and not the
 escalation allow-list — those include repos that are not registry servers and omit
 servers that are. A name absent from FLEET is rejected before checkout.
 
@@ -55,8 +55,11 @@ FLEET: tuple[str, ...] = (
     "dpyc-oracle",
     "excalibur-mcp",
     "fielddata-mcp",
+    "foliosteward-mcp",
     "goodearth-mcp",
+    "HomeData-mcp",
     "optionality-mcp",
+    "performantrelay-mcp",
     "roastify-mcp",
     "schwab-mcp",
     "taskbooth-mcp",

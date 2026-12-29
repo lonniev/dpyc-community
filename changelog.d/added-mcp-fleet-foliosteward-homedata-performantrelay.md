@@ -1,0 +1,1 @@
+- The MCP Registry fleet allow-list now includes `foliosteward-mcp`, `HomeData-mcp`, and `performantrelay-mcp`, so their tag dispatches can publish under `com.tollbooth-dpyc/*`.

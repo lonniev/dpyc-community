@@ -43,8 +43,11 @@ EXPECTED_FLEET = (
     "dpyc-oracle",
     "excalibur-mcp",
     "fielddata-mcp",
+    "foliosteward-mcp",
     "goodearth-mcp",
+    "HomeData-mcp",
     "optionality-mcp",
+    "performantrelay-mcp",
     "roastify-mcp",
     "schwab-mcp",
     "taskbooth-mcp",
@@ -119,10 +122,11 @@ def _run(tmp_path: Path, repos: list[str], fake: _Fake, **kwargs) -> list[fleet.
     )
 
 
-def test_allow_list_is_the_twenty_registry_repos():
+def test_allow_list_is_the_registry_repos():
     assert fleet.FLEET == EXPECTED_FLEET
-    assert len(fleet.FLEET) == 20
-    assert len(set(fleet.FLEET)) == 20
+    assert len(fleet.FLEET) == 23
+    assert len(set(fleet.FLEET)) == 23
+    assert fleet.FLEET == tuple(sorted(fleet.FLEET, key=str.casefold))
 
 
 def test_all_selects_the_fleet_in_order():
@@ -145,6 +149,7 @@ def test_subset_keeps_caller_order_and_accepts_an_owner_prefix():
         ("not-a-server", "allow-list"),
         ("beesknees-mcp,not-a-server", "not-a-server"),
         ("chartremotely-mcp", "allow-list"),
+        ("homedata-mcp", "allow-list"),
         ("all,beesknees-mcp", "cannot be combined"),
         ("beesknees-mcp,beesknees-mcp", "duplicate"),
         ("../beesknees-mcp", "allow-list"),
@@ -208,6 +213,40 @@ def test_dispatch_plan_publishes_one_repo_and_reads_refs_tags():
     assert plan.dry_run is False
     assert plan.version == "0.4.9"
     assert plan.branch == "v0.4.9"
+
+
+@pytest.mark.parametrize(
+    "repo",
+    ["foliosteward-mcp", "HomeData-mcp", "performantrelay-mcp"],
+)
+def test_new_fleet_names_plan_on_manual_dispatch(repo):
+    plan = fleet.build_plan(
+        event_name="workflow_dispatch",
+        input_repos=repo,
+        input_ref="v0.1.0",
+        input_dry_run="false",
+        dispatch_repo="",
+        dispatch_ref="",
+    )
+    assert plan.repos == (repo,)
+    assert plan.dry_run is False
+    assert plan.version == "0.1.0"
+    assert plan.branch == "v0.1.0"
+
+
+def test_dispatch_from_homedata_mcp_plans_the_cased_repo_name():
+    plan = fleet.build_plan(
+        event_name="repository_dispatch",
+        input_repos="all",
+        input_ref="",
+        input_dry_run="true",
+        dispatch_repo="lonniev/HomeData-mcp",
+        dispatch_ref="refs/tags/v0.1.0",
+    )
+    assert plan.repos == ("HomeData-mcp",)
+    assert plan.dry_run is False
+    assert plan.version == "0.1.0"
+    assert plan.branch == "v0.1.0"
 
 
 def test_dispatch_without_a_repo_fails():

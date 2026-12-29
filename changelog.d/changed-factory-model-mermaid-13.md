@@ -1,0 +1,1 @@
+- The published factory model page loads mermaid 13.0.0, the version the diagram check renders. Flowchart labels write path names as plain text, because mermaid 13 draws `<code>` tags as the tag characters themselves.

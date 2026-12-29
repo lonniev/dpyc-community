@@ -588,7 +588,7 @@ sysml validate docs/model/dpyc-factory.sysml
 <p><strong>The state machines</strong> are checked for completeness by <code>check_states.py</code>. Its first run found six gaps, and acting on them changed the <em>workflows</em>, not just the model:</p>
 <ul><li><strong>No mutual exclusion existed anywhere.</strong> Not one role workflow had a <code>concurrency:</code> block, so two Journeymen could branch the same <code>agent/fix-&lt;n&gt;</code> and race pushes — with the credit canary&#x27;s <span class="chip" style="--chip:#5319e7">agent/fix</span> re-toggle as the likeliest trigger. <span class="chip" style="--chip:#1d76db">agent/working</span> was a beacon being read as a lock. Every role now carries a per-item concurrency group (guard G15); QA is the only one that cancels in flight, because it would otherwise review a head that a new push already replaced.</li><li><strong>A PR closed without merging stranded its issue.</strong> It kept <span class="chip" style="--chip:#5319e7">agent/fix</span> while no agent was coming back, and nothing in the pipeline noticed. The Housekeeper gained an UNSTRAND sweep that returns such issues to triage.</li><li><strong>An owner approval overrides <span class="chip" style="--chip:#d93f0b">qa/flag</span>,</strong> because <code>approval-merge.yml</code> reads no <code>qa/*</code> label at all. That is the intended ordering — QA advises the human rather than vetoing them — but it was undocumented, and is now stated in the workflow itself.</li></ul>
 <p>The other three were model drift from workflows that already handled the case, and the check now holds the model to them.</p>
-<p><strong>The diagrams</strong> all parse and render under Mermaid&#x27;s own engine, in a real Chromium — <code>check.mjs</code> in this directory runs <code>mermaid.parse()</code> then <code>mermaid.render()</code> over every fenced block in <code>diagrams.md</code> with the mermaid the lockfile pins, and <code>build_page.py</code> pins the page&#x27;s CDN import to that same version, so readers get the build CI rendered. (A jsdom stand-in used to do the rendering; it failed six diagrams Chrome drew fine the day mermaid 11.17 landed, which is how it stopped being trusted.) Two constructs to avoid in a <strong>sequence</strong> diagram, both of which bit this document: a literal <code>--</code> in message text is lexed as the start of an arrow token, and a <code>;</code> anywhere in a note ends the statement early.</p>
+<p><strong>The diagrams</strong> all parse and render under Mermaid&#x27;s own engine, in a real Chromium — <code>check.mjs</code> in this directory runs <code>mermaid.parse()</code> then <code>mermaid.render()</code> over every fenced block in <code>diagrams.md</code> with the mermaid the lockfile pins, and <code>build_page.py</code> pins the page&#x27;s CDN import to that same version, so readers get the build CI rendered. (A jsdom stand-in used to do the rendering; it failed six diagrams Chrome drew fine the day mermaid 11.17 landed, which is how it stopped being trusted.) Two constructs to avoid in a <strong>sequence</strong> diagram, both of which bit this document: a literal <code>--</code> in message text is lexed as the start of an arrow token, and a <code>;</code> anywhere in a note ends the statement early. Mermaid 13 draws labels as SVG text: <code>&lt;br&gt;</code>, <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> still format, and any other tag (<code>&lt;code&gt;</code> included) is drawn as written.</p>
 <h2 id="i-6"><span class="mark">I.6</span><span>Caveats</span></h2>
 <p>Both files are a snapshot of <code>main</code> as read on 2026-08-21. The Factory changes itself by PR, so re-derive rather than trust this model when the answer matters — <code>factory/README.md</code> is the crew&#x27;s own living table, and the workflow headers are the authoritative rationale.</p>
 <p>The assurance case in §12 is written for a conformant reader. Because nomograph 0.2.0 does not extract those relationships, its traceability is currently legible to humans and to other SysML v2 tooling, but invisible to the checker.</p></div>
@@ -600,9 +600,9 @@ sysml validate docs/model/dpyc-factory.sysml
 <p>The Factory spans four planes. Only the control plane is GitHub; the memory and money planes are the DPYC network itself, which is why an agent&#x27;s graph write is a paid, signed, patron-authenticated call rather than a database connection.</p>
 <figure class="diagram"><div class="scroll"><pre class="mermaid">flowchart TB
     subgraph SRC[&quot;📦 Source of truth — lonniev/dpyc-community&quot;]
-        RW[&quot;📜 Reusable workflows&lt;br/&gt;&lt;code&gt;.github/workflows/*.yml&lt;/code&gt;&lt;br/&gt;&lt;i&gt;workflow_call · human-only skeletons&lt;/i&gt;&quot;]:::src
-        PR[&quot;📝 Role prompts&lt;br/&gt;&lt;code&gt;factory/*.prompt.md&lt;/code&gt;&lt;br/&gt;&lt;i&gt;crew-editable by PR&lt;/i&gt;&quot;]:::src
-        CA[&quot;🧩 Composite actions&lt;br/&gt;&lt;code&gt;resolve-model · funding-sentinel&lt;/code&gt;&quot;]:::src
+        RW[&quot;📜 Reusable workflows&lt;br/&gt;.github/workflows/*.yml&lt;br/&gt;&lt;i&gt;workflow_call · human-only skeletons&lt;/i&gt;&quot;]:::src
+        PR[&quot;📝 Role prompts&lt;br/&gt;factory/*.prompt.md&lt;br/&gt;&lt;i&gt;crew-editable by PR&lt;/i&gt;&quot;]:::src
+        CA[&quot;🧩 Composite actions&lt;br/&gt;resolve-model · funding-sentinel&quot;]:::src
         DL{{&quot;🚧 doctrine_lint.py&lt;br/&gt;&lt;i&gt;the tripwires&lt;/i&gt;&quot;}}:::det
         SC[&quot;🛠 sync-callers · apply_labels · require_ci_checks&quot;]:::src
     end
@@ -2481,7 +2481,7 @@ sysml validate docs/model/dpyc-factory.sysml
       if (!pending.length) return;
       try {
         const { default: mermaid } =
-          await import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs');
+          await import('https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs');
         mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
         await mermaid.run({ querySelector: 'pre.mermaid' });
       } catch (e) {

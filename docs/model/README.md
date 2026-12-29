@@ -175,7 +175,9 @@ page's CDN import to that same version, so readers get the build CI rendered. (A
 stand-in used to do the rendering; it failed six diagrams Chrome drew fine the day mermaid
 11.17 landed, which is how it stopped being trusted.) Two constructs to avoid in a **sequence** diagram, both of which
 bit this document: a literal `--` in message text is lexed as the start of an arrow token,
-and a `;` anywhere in a note ends the statement early.
+and a `;` anywhere in a note ends the statement early. Mermaid 13 draws labels as SVG text:
+`<br>`, `<b>` and `<i>` still format, and any other tag (`<code>` included) is drawn as
+written.
 
 ## Caveats
 
